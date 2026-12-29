@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Princess Web Studio</title>
+<meta name="claude:search" content="A pink HTML learning game for beginners. Players solve six mini games about tags, lists, links and pictures, then write real code and see it appear. Earns gems and a crown.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap');
+:root{box-sizing:border-box;color-scheme:light;--bg:#ffe3f1;--card:#fff;--ink:#4a1942;--pink:#d6247a;--soft:#f3d9ff;--ok:#c9f7df;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a0e27;--card:#41183c;--ink:#ffe8f6;--pink:#ff7ab8;--soft:#5b2a66;--ok:#1f5c45}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a0e27;--card:#41183c;--ink:#ffe8f6;--pink:#ff7ab8;--soft:#5b2a66;--ok:#1f5c45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Quicksand,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font:2.1rem Pacifico,cursive;color:var(--pink);text-align:center;margin:.3rem 0}
+.card{background:var(--card);border-radius:24px 24px 8px 24px;padding:1rem;margin:1rem 0;border:3px dashed var(--pink)}
+button{font:700 1rem Quicksand,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--pink);border-radius:999px;padding:.6rem 1rem;margin:.25rem;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ink)}
+.go{display:block;width:100%;margin:.6rem 0 0}
+code,textarea{font:15px/1.5 monospace}
+textarea{width:100%;min-height:9rem;border-radius:12px;padding:.6rem;background:var(--bg);color:var(--ink);border:2px solid var(--pink)}
+iframe{width:100%;height:12rem;background:#fff;border:2px solid var(--pink);border-radius:12px;pointer-events:none}
+.line{min-height:2rem;background:var(--soft);border-radius:12px;padding:.5rem;word-break:break-all}
+#msg{font-weight:700;min-height:1.5em;text-align:center}
+.pop{font-size:3rem;text-align:center;animation:p .5s}
+@keyframes p{from{transform:scale(.2)}}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}}
+body{background-image:radial-gradient(var(--soft) 3px,transparent 4px);background-size:34px 34px}
+.card{animation:in .35s}
+.go{text-align:left;padding:.85rem 1.2rem;transition:transform .15s}
+.go:not(:disabled):hover,button:active{transform:scale(1.04)}
+#top{display:flex;justify-content:space-between;align-items:center}
+.dot{width:2.2rem;height:2.2rem;padding:0;background:var(--c)}
+#buddy{display:flex;gap:.6rem;align-items:center}
+#face{font-size:3rem}
+#say{background:var(--card);border-radius:18px;padding:.5rem .9rem;font-weight:700}
+.shake{animation:sh .4s}
+.bit{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.card,.shake{animation:none}.bit{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Princess Web Studio 👑</h1>
+<div id="top"><a href="../" style="color:var(--ink)">All games</a><span><button class="dot" style="--c:#d6247a" aria-label="Pink"></button><button class="dot" style="--c:#8b46d6" aria-label="Purple"></button><button class="dot" style="--c:#0d8f8a" aria-label="Mint"></button><button id="snd" aria-label="Sound on or off">🔊</button></span></div>
+<div id="buddy"><div id="face" aria-hidden="true">🐰</div><div id="say">Pick a game and let’s sparkle!</div></div>
+<div id="gems" style="text-align:center"></div>
+<div id="app"></div>
+</main>
+<script>
+const L=[
+{n:"Magic words 🪄",t:"Web pages are built with tags. A tag tells the page what something is.",
+q:[["Which tag makes a BIG title?",["<h1>","<p>","<li>"]],["Which tag makes a paragraph?",["<p>","<h1>","<img>"]]],
+task:"Make a big title with your name in it, using h1.",start:"",need:[["h1",1]]},
+{n:"Cupcake sandwich 🧁",t:"Most tags come in pairs. The closing tag has a / in it. Tap the pieces in the right order.",
+o:[["<h1>","My Cupcakes","</h1>"],["<p>","They are pink","</p>"]],
+task:"Write an h1 title and a p sentence about your favourite thing.",start:"",need:[["h1",1],["p",1]]},
+{n:"Bug detective 🔍",t:"Oh no, bugs! Pick the line that is written correctly.",
+q:[["Fix the title",["<h1>Glam Club</h1>","<h1>Glam Club<h1>","<h1>Glam Club</h2>"]],["Fix the sentence",["<p>I love bows</p>","<p>I love bows</p","p>I love bows</p>"]]],
+task:"This code has 2 bugs. Fix them!",start:"<h1>My Glam Page<h1>\n<p>I love bows</h1>",need:[["h1",1],["p",1]]},
+{n:"Wish list 💝",t:"A list uses ul around it, and li for each item.",
+o:[["<ul>","<li>Bows</li>","<li>Beads</li>","</ul>"]],
+task:"Make your wish list with ul and at least 3 li items.",start:"<h1>My Wish List</h1>\n",need:[["ul",1],["li",3]]},
+{n:"Secret door 🗝️",t:"A link is a door to another page. It uses a, with href to say where it goes.",
+q:[["Which one is a real link?",['<a href="https://google.com">Go</a>','<link>Go</link>','<a>https://google.com</a href>']]],
+task:"Add a link to a website you like. The preview shows it but does not open it.",start:'<a href="">My favourite site</a>',need:[["a[href^='http']",1]]},
+{n:"Dream page 🌸",t:"Pictures use img. src is the picture, and alt describes it. img needs no closing tag.",
+q:[["What does alt do?",["Describes the picture","Makes it bigger","Deletes it"]]],
+task:"Build your dream page: a title, a paragraph, a list and the picture flower.png",start:'<img src="flower.png" alt="">',need:[["h1",1],["p",1],["li",1],["img[alt]:not([alt=''])",1]]}
+];
+const flower="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="90" height="90"><text y="72" font-size="72">🌸</text></svg>');
+let done=0,name="";
+try{done=Math.min(+localStorage.getItem("done")||0,L.length);name=localStorage.getItem("name")||""}catch(e){}
+const app=document.getElementById("app");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function el(h){app.innerHTML=h}
+function gems(){document.getElementById("gems").textContent="💎".repeat(done)+"🤍".repeat(L.length-done)}
+function home(){gems();
+el('<div class="card">'+(done==L.length?'<div class="pop">👑✨</div><p>You are a Web Princess! Show your teacher your dream page.</p>':'<p>Hi'+(name?' '+esc(name):'')+'! Win all six gems to earn your crown.</p>')+
+L.map((l,i)=>'<button class="go" data-i="'+i+'"'+(i>done?' disabled':'')+'>'+(i<done?'💎 ':i>done?'🔒 ':'✨ ')+l.n+'</button>').join('')+'</div>');
+app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>play(+b.dataset.i))}
+function play(i){const l=L[i];let step=0;
+function next(){const set=l.q||l.o;if(step>=set.length)return task(i);
+el('<div class="card"><h2>'+l.n+'</h2><p>'+esc(l.t)+'</p>'+(l.q?'<p><b>'+esc(set[step][0])+'</b></p>':'<div class="line"><code id="line"></code></div>')+'<div id="c"></div><p id="msg" role="status"></p></div>');
+const c=document.getElementById("c"),msg=document.getElementById("msg");let at=0,built="";
+const opts=l.q?set[step][1]:set[step];
+mix(opts.map((v,k)=>[v,k])).forEach(([v,k])=>{const b=document.createElement("button");b.textContent=v;c.appendChild(b);
+b.onclick=()=>{if(k!==(l.q?0:at)){msg.textContent="Almost! Try again 💕";return}
+if(!l.q){b.disabled=true;built+=v;document.getElementById("line").textContent=built;if(++at<opts.length){msg.textContent="Yes!";return}}
+msg.textContent="Sparkling! ✨";c.querySelectorAll("button").forEach(x=>x.disabled=true);step++;setTimeout(()=>{if(c.isConnected)next()},900)}})}
+next()}
+function task(i){const l=L[i];let saved=l.start;try{saved=localStorage.getItem("code"+i)||l.start}catch(e){}
+el('<div class="card"><h2>Your turn 💻</h2><p>'+esc(l.task)+'</p>'+(i==0&&!name?'':'')+'<textarea id="ed" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your code"></textarea><p>Your page:</p><iframe id="pv" sandbox="" title="Preview"></iframe><p id="msg" role="status"></p><button class="go" id="chk">Check my work</button><button class="go" id="bk">Back to games</button></div>');
+const ed=document.getElementById("ed"),pv=document.getElementById("pv"),msg=document.getElementById("msg");
+const clean=()=>ed.value.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
+const show=()=>{pv.srcdoc=clean().replace(/(["'])flower\.png\1/g,'"'+flower+'"');try{localStorage.setItem("code"+i,ed.value)}catch(e){}};
+ed.value=saved;ed.oninput=show;show();
+document.getElementById("bk").onclick=home;
+document.getElementById("chk").onclick=()=>{const s=clean(),d=new DOMParser().parseFromString(s,"text/html");
+const miss=l.need.find(([q,n])=>d.querySelectorAll(q).length<n);
+const open=["h1","p","ul","li","a"].find(t=>(s.match(new RegExp("<"+t+"(\\s[^<>]*)?>","gi"))||[]).length!==(s.match(new RegExp("</"+t+"\\s*>","gi"))||[]).length);
+if(open){msg.textContent="Check your "+open+" tags. Each one needs an opening and a closing tag.";return}
+if(miss){msg.textContent="Not yet! You need "+miss[1]+" of: "+miss[0].split(/[\[:]/)[0]+(miss[0].includes("[")?" (with its details filled in)":"");return}
+if(i==0){name=d.querySelector("h1").textContent.trim().slice(0,30);try{localStorage.setItem("name",name)}catch(e){}}
+done=Math.max(done,i+1);try{localStorage.setItem("done",done)}catch(e){}
+gems();msg.innerHTML='<span class="pop">💎</span> You won a gem!';document.getElementById("bk").textContent="Next game"}}
+const $=id=>document.getElementById(id);let mute=false,ac;
+function tone(fs){if(mute)return;try{ac=ac||new AudioContext();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+function party(){for(let i=0;i<30;i++){const b=document.createElement("span");b.className="bit";b.textContent=["💖","✨","🌸","🎀","💎"][i%5];b.style.left=Math.random()*95+"vw";b.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(b);setTimeout(()=>b.remove(),2800)}}
+let last="";
+new MutationObserver(()=>{const m=$("msg"),t=m?m.textContent:"";if(t===last)return;last=t;if(!t)return;
+const bad=/^(Almost|Not yet|Check)/.test(t);$("face").textContent=bad?"🙈":"🥳";$("say").textContent=bad?"Oops! You can do it.":"Yay, clever girl!";
+tone(bad?[220,180]:[523,659,784]);if(/gem/.test(t))party();
+const c=app.querySelector(".card");c.style.animation="none";c.classList.remove("shake");if(bad){void c.offsetWidth;c.style.animation="";c.classList.add("shake")}
+}).observe($("app"),{subtree:true,childList:true,characterData:true});
+new MutationObserver(()=>{const ed=$("ed");if(!ed||$("keys"))return;const k=document.createElement("div");k.id="keys";
+["h1","p","ul","li","a","img"].forEach(t=>{const b=document.createElement("button");b.textContent="<"+t+">";b.onclick=()=>{const o=t=="a"?'<a href="https://">':t=="img"?'<img src="flower.png" alt="">':"<"+t+">",c=t=="img"?"":"</"+t+">",a=ed.selectionStart,z=ed.selectionEnd;ed.setRangeText(o+ed.value.slice(a,z)+c,a,z,"end");if(c&&a==z)ed.selectionStart=ed.selectionEnd=ed.selectionEnd-c.length;ed.focus();ed.oninput()};k.appendChild(b)});
+ed.before(k)}).observe($("app"),{subtree:true,childList:true});
+document.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{document.documentElement.style.setProperty("--pink",d.style.getPropertyValue("--c"));tone([660,880])});
+$("snd").onclick=e=>{mute=!mute;e.target.textContent=mute?"🔇":"🔊"};
+home();
+</script>
+</body>
+</html>
