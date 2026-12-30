@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glam Boutique Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap');
+:root{box-sizing:border-box;color-scheme:light;--bg:#ffe3f1;--card:#fff;--ink:#4a1942;--pink:#d6247a;--soft:#f3d9ff;--ok:#c9f7df;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#2a0e27;--card:#41183c;--ink:#ffe8f6;--pink:#ff7ab8;--soft:#5b2a66;--ok:#1f5c45}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(var(--soft) 3px,transparent 4px) 0 0/34px 34px;color:var(--ink);font:500 17px/1.5 Quicksand,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font:2.1rem Pacifico,cursive;color:var(--pink);text-align:center;margin:.3rem 0}
+h2{margin:.2rem 0 .6rem}
+.card{background:var(--card);border-radius:24px 24px 8px 24px;padding:1rem;margin:1rem 0;border:3px dashed var(--pink);animation:in .35s}
+button{font:700 1rem Quicksand,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--pink);border-radius:999px;padding:.6rem 1rem;margin:.25rem;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:active{transform:scale(1.04)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ink)}
+.go{display:block;width:100%;margin:.6rem 0 0;text-align:left;padding:.85rem 1.2rem;transition:transform .15s}
+.go:not(:disabled):hover{transform:scale(1.02)}
+[hidden]{display:none!important}
+code,pre,textarea{font:16px/1.5 monospace}
+pre,.line{margin:.4rem 0;background:var(--soft);border-radius:12px;padding:.6rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:2.6rem}
+.hw{white-space:normal}
+textarea{width:100%;min-height:11rem;border-radius:12px;padding:.6rem;background:var(--bg);color:var(--ink);border:2px solid var(--pink)}
+iframe{width:100%;height:14rem;background:#fff;border:2px solid var(--pink);border-radius:12px}
+.demo{display:block;color-scheme:light;background:#fff;color:#222;font:16px/1.5 sans-serif;border:2px solid var(--pink);border-radius:12px;padding:.7rem;min-height:3.4rem;overflow:auto}
+#msg{font-weight:700;min-height:1.5em;text-align:center}
+#top{display:flex;justify-content:space-between;align-items:center}
+.dot{width:2.2rem;height:2.2rem;padding:0;background:var(--c)}
+#buddy{display:flex;gap:.6rem;align-items:center}
+#face{font-size:3rem}
+#say{background:var(--card);border-radius:18px;padding:.5rem .9rem;font-weight:700}
+#gems{text-align:center;overflow-wrap:anywhere}
+#keys button{font-family:monospace;padding:.5rem .8rem}
+.grid{display:grid;gap:.4rem;margin:.6rem 0}
+.grid button{margin:0;border-radius:14px;padding:.7rem .3rem;min-width:0;min-height:3.4rem;overflow-wrap:anywhere}
+.done{background:var(--ok)!important;opacity:1!important}
+.on{outline:4px solid var(--pink)}
+.codeline{display:block;width:100%;margin:.3rem 0;text-align:left;border-radius:10px;font:16px/1.4 monospace;white-space:pre-wrap}
+.tick{display:flex;gap:.7rem;align-items:center;padding:.45rem 0;cursor:pointer}
+.tick input{width:1.5rem;height:1.5rem;flex:none;accent-color:var(--pink)}
+.type{width:100%;font:1.1rem Quicksand,sans-serif;padding:.7rem;border:2px solid var(--pink);border-radius:12px;background:var(--bg);color:var(--ink)}
+.pop{font-size:3rem;text-align:center;animation:p .5s}
+.shake{animation:sh .4s}
+.bit{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes p{from{transform:scale(.2)}}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.card,.shake,.pop{animation:none}.bit{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Glam Boutique Studio 🛍️</h1>
+<div id="top"><a href="../" style="color:var(--ink)">All games</a><span><button class="dot" style="--c:#d6247a" aria-label="Pink"></button><button class="dot" style="--c:#8b46d6" aria-label="Purple"></button><button class="dot" style="--c:#0d8f8a" aria-label="Mint"></button><button id="snd" aria-label="Sound on or off">🔊</button></span></div>
+<div id="buddy"><div id="face" aria-hidden="true">🐰</div><div id="say"></div></div>
+<div id="gems"></div>
+<div id="app"></div>
+</main>
+<script>
+/* ---------- little helpers ---------- */
+const $=id=>document.getElementById(id),app=$("app");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+// Makes a button inside box
+function btn(box,text,fn,cls){const b=document.createElement("button");b.textContent=text;if(cls)b.className=cls;b.onclick=()=>fn(b);box.appendChild(b);return b}
+// Shows real HTML without our own page styles changing it
+function demo(host,html){(host.shadowRoot||host.attachShadow({mode:"open"})).innerHTML=html}
+
+/* ---------- mini games: each one calls G.oops, G.yes and G.win ---------- */
+// Tap the pieces in the right order and watch them appear
+const stack=(pieces,css,hints)=>(box,G)=>{
+  box.innerHTML='<pre id="line"></pre><div class="demo" id="show"></div><div id="c"></div>';
+  let at=0,built="";demo($("show"),"");
+  mix(pieces.map((v,k)=>[v,k])).forEach(([v,k])=>btn($("c"),v,b=>{
+    if(k!==at)return G.oops([hints[0],hints[1][at]]);
+    b.disabled=true;built+=v+"\n";at++;$("line").textContent=built;demo($("show"),css+built);
+    at<pieces.length?G.yes("Yes! What comes next?"):G.win()}))};
+// Try borders on a real table
+const dress=(box,G)=>{
+  const asks=[["a big thick frame","10"],["no lines at all","0"],["thin neat lines","1"]];let at=0;
+  box.innerHTML='<p><b id="ask"></b></p><div class="demo" id="show"></div><div id="c"></div>';
+  const ask=()=>$("ask").textContent="The table wants "+asks[at][0]+". Tap an outfit!";
+  const wear=n=>demo($("show"),'<table border="'+n+'"><tr><td>Bows</td><td>Beads</td></tr></table>');
+  ask();wear(0);
+  ["0","1","10"].forEach(n=>btn($("c"),'border="'+n+'"',()=>{wear(n);
+    if(n!==asks[at][1])return G.oops(["Look at the table. Is that what it asked for?","A bigger number gives a thicker frame. 0 means none."]);
+    if(++at<asks.length){G.yes("Gorgeous! Next outfit.");ask()}else G.win()}))};
+// Find the gem by row and box
+const treasure=(box,G)=>{
+  const spots=mix([[1,3],[2,1],[3,4],[2,3],[3,2]]).slice(0,3);let at=0;
+  box.innerHTML='<p><b id="ask"></b></p><div class="grid" id="c" style="grid-template-columns:repeat(4,1fr)"></div>';
+  const ask=()=>$("ask").textContent="The gem is in row "+spots[at][0]+", box "+spots[at][1]+".";ask();
+  for(let r=1;r<=3;r++)for(let d=1;d<=4;d++){const b=btn($("c"),"🎁",b=>{
+    if(r!==spots[at][0])return G.oops(["Not that row. Rows go across, like shelves.","Count the rows from the top. You need row "+spots[at][0]+"."]);
+    if(d!==spots[at][1])return G.oops(["Right row! Now find the right box.","Good row! Count the boxes from the left."]);
+    b.textContent="💎";b.disabled=true;b.classList.add("done");
+    if(++at<spots.length){G.yes("You found one!");ask()}
+    else{G.yes("All the gems! One last question.");$("ask").textContent="Each row is one <tr>. How many <tr> does this table have?";
+      $("c").querySelectorAll("button").forEach(x=>x.disabled=true);
+      const q=document.createElement("div");box.appendChild(q);
+      ["3","4","12"].forEach(n=>btn(q,n,()=>n==="3"?G.win():G.oops(["Count the shelves, not the boxes.","Start at the top and count down."])))}});
+    b.setAttribute("aria-label","Row "+r+", box "+d)}};
+// Crown the heading boxes
+const crown=(box,G)=>{let left=2;
+  box.innerHTML='<p><b>Which 2 boxes tell us what is under them? Give them a crown.</b></p><div class="grid" id="c" style="grid-template-columns:1fr 1fr"></div>';
+  ["Item","Price","Bow","500","Beads","300"].forEach((t,i)=>btn($("c"),t,b=>{
+    if(i>1)return G.oops(["That is something in the shop. Look for the names on top.","Headings sit in the very first row."]);
+    b.textContent="👑 "+t;b.disabled=true;b.classList.add("done");--left?G.yes("A royal box! One more."):G.win()}))};
+// Type in a real box, then sort code
+const typing=(box,G)=>{
+  box.innerHTML='<p><b>This is a real typing box. Type a shop name!</b></p><input class="type" id="tb" aria-label="Shop name" autocomplete="off"><div id="c"></div>';
+  btn($("c"),"Done",()=>{if($("tb").value.trim().length<2)return G.oops(["Tap the box, then type a name.","Type at least 2 letters in the box."]);
+    G.yes("Lovely name! Now sort some code.");
+    const set=[["<p>Name</p>",0],["<input>",1],["<td>Bows</td>",0],["<p>Name</p>\n<input>",1]];let at=0;
+    box.innerHTML='<p><b>Does this code make a typing box?</b></p><pre id="line"></pre><div id="c"></div>';
+    const show=()=>$("line").textContent=set[at][0];show();
+    [["✏️ Yes, a box",1],["🙅‍♀️ No box",0]].forEach(([t,v])=>btn($("c"),t,()=>{
+      if(v!==set[at][1])return G.oops(["Look closely at the tags.","Only one tag makes a typing box. Can you see <input>?"]);
+      if(++at<set.length){G.yes("Right!");show()}else G.win()}))})};
+// Match each question to its box
+const pairs=(box,G)=>{let pick=null,left=3;
+  const set=[["Pet's name","Fluffy"],["Favourite colour","Purple"],["Favourite food","Jollof rice"]];
+  box.innerHTML='<p><b>The name tags fell off! Tap a name tag, then tap its box.</b></p><div class="grid" style="grid-template-columns:1fr 1fr"><div class="grid" id="a"></div><div class="grid" id="b"></div></div>';
+  mix([0,1,2]).forEach(k=>btn($("a"),"🏷️ "+set[k][0],b=>{if(pick)pick.b.classList.remove("on");pick={k,b};b.classList.add("on")}));
+  mix([0,1,2]).forEach(k=>btn($("b"),"✏️ "+set[k][1],b=>{
+    if(!pick)return G.oops(["Tap a name tag first."]);
+    if(pick.k!==k)return G.oops(["Hmm, does that answer fit?","Read the name tag, then ask: is this the answer to it?"]);
+    [pick.b,b].forEach(x=>{x.disabled=true;x.classList.remove("on");x.classList.add("done")});pick=null;
+    --left?G.yes("A perfect pair!"):G.win()}))};
+// Pick the right box for each customer question
+const shop=(box,G)=>{
+  const set=[["How old are you?",1],["When is your birthday?",2],["What is your name?",0],["How many bows do you want?",1]];
+  const kinds=["<input>",'<input type="number">','<input type="date">'];let at=0;
+  box.innerHTML='<p>🛍️ Shop question: <b id="ask"></b></p><div id="c"></div><p>The box you picked. Try it!</p><div class="demo" id="show"></div>';
+  const ask=()=>$("ask").textContent=set[at][0];ask();demo($("show"),"");
+  kinds.forEach((t,k)=>btn($("c"),t,()=>{demo($("show"),t.replace("<input",'<input aria-label="Try it" style="font-size:16px"'));
+    if(k!==set[at][1])return G.oops(["Is the answer words, a number or a day?","Words use a plain box. Counting uses number. Days use date."]);
+    if(++at<set.length){G.yes("Good pick! Next question.");ask()}else G.win()}))};
+// Tick the right things
+const pack=(box,G)=>{const want=["Bows","Beads","Glitter"];
+  box.innerHTML='<p><b>“Please pack bows, beads and glitter. No socks and no soap!”</b></p>'+
+    ["Socks","Bows","Glitter","Soap","Beads"].map(t=>'<label class="tick"><input type="checkbox" value="'+t+'"> '+t+'</label>').join("")+'<div id="c"></div>';
+  btn($("c"),"👜 Zip the bag",()=>{const got=[...box.querySelectorAll("input:checked")].map(x=>x.value);
+    if(got.some(x=>!want.includes(x)))return G.oops(["Something sneaky is in the bag!","Tap a tick again to take it out. No socks, no soap."]);
+    if(got.length<3)return G.oops(["The bag is not full yet.","The customer asked for 3 things. Read it again."]);
+    G.win()})};
+// Tap the line with the bug
+const detective=(box,G)=>{
+  const set=[[["<select>","  <option>Pink</option>","  <option>Purple<option>","  <option>Mint</option>","</select>"],2,["One choice is not closed.","Look for a closing tag that lost its /."]],
+    [["<select>","  <li>Small</li>","  <option>Medium</option>","  <option>Large</option>","</select>"],1,["One line is wearing the wrong tag.","Each choice needs option. li belongs in a list."]],
+    [["<select>","  <option>Bow</option>","  <option>Bag</option>","  <option>Hat</option>","<select>"],4,["Check how the drop-down starts and ends.","The first tag opens it. Does the last tag close it?"]]];
+  let at=0;const show=()=>{box.innerHTML='<p><b>🔍 Case '+(at+1)+' of 3. Tap the line with the bug.</b></p><div id="c"></div>';
+    set[at][0].forEach((t,k)=>btn($("c"),t,()=>{if(k!==set[at][1])return G.oops(set[at][2]);
+      if(++at<set.length){G.yes("Bug caught! 🐞");show()}else G.win()},"codeline"))};show()};
+// Memory cards
+const memory=(box,G)=>{
+  const set=[["<table>","Whole shelf unit"],["<tr>","One row"],["<th>","Heading box"],["<input>","Typing box"],["<label>","Name tag"],["<select>","Drop-down"]];
+  let open=[],left=set.length;
+  box.innerHTML='<p><b>Turn over 2 cards. Match each tag to its meaning.</b></p><div class="grid" id="c" style="grid-template-columns:repeat(3,1fr)"></div>';
+  mix(set.flatMap((p,k)=>p.map(t=>[t,k]))).forEach(([t,k])=>{const hide=()=>{b.textContent="🎀";b.setAttribute("aria-label","Hidden card")};
+    const b=btn($("c"),"",()=>{if(open.length>1||open.some(o=>o.b===b))return;
+      b.textContent=t;b.removeAttribute("aria-label");open.push({k,b,hide});if(open.length<2)return;
+      if(open[0].k===open[1].k){open.forEach(o=>{o.b.disabled=true;o.b.classList.add("done")});open=[];--left?G.yes("A match! 💕"):G.win()}
+      else{const o=open;G.say("Not a pair. Remember where they are!");setTimeout(()=>{o.forEach(x=>x.hide());open=[]},1300)}});
+    b.dataset.pair=k;hide()})};
+
+/* ---------- checking her code: d is the page, s is what she typed ---------- */
+const full=e=>e.textContent.trim()!=="";
+const typed=(s,t)=>new RegExp("<"+t+"[\\s>]","i").test(s);
+const count=(d,q)=>[...d.querySelectorAll(q)].filter(full).length;
+const rows=(d,t)=>[...d.querySelectorAll("table tr")].filter(r=>[...r.children].filter(c=>c.matches(t)&&full(c)).length>1).length;
+const bordered=d=>[...d.querySelectorAll("table")].some(t=>parseInt(t.getAttribute("border"))>0);
+// How many name tags have words AND this kind of box inside
+const tagged=(d,q)=>[...d.querySelectorAll("label")].filter(l=>{if(!l.querySelector(q))return false;const c=l.cloneNode(true);c.querySelectorAll("select").forEach(x=>x.remove());return full(c)}).length;
+const plain="input:not([type]),input[type=text]";
+const C={
+  table:[(d,s)=>typed(s,"table"),"Your shop needs a shelf unit first.","Start with the table tag."],
+  tr:[(d,s)=>typed(s,"tr"),"The unit has no shelf yet.","Put a tr inside your table."],
+  two:[d=>rows(d,"td")>0,"A shelf needs 2 boxes with words in them.","Put 2 td boxes inside the same tr, and write in both."],
+  border:[bordered,"I can't see any lines yet.","Put border=\"1\" inside the opening table tag, after the word table."],
+  three:[d=>rows(d,"td")>2,"I need 3 rows, with 2 boxes in each.","Close the row with /tr, then open a new tr for the next one."],
+  th:[d=>{const r=d.querySelector("table tr");return r&&[...r.children].filter(c=>c.matches("th")&&full(c)).length>1},"The top row needs 2 crowns.","Make the first row with th boxes, not td."],
+  rest:[d=>rows(d,"td")>1,"Now show 2 things you sell.","Under the heading row, add 2 more rows with td boxes."]
+};
+
+const L=[
+{n:"Shop Shelf 🧸",say:"Welcome to our boutique! Things need a shelf. In HTML, the shelf unit is a table. tr is one shelf. td is one box on it.",
+ code:"<table>\n<tr>\n<td>Bows</td>\n<td>Beads</td>\n</tr>\n</table>",
+ how:"Build the shelf! Open the unit, open a shelf, put in Bows, then Beads. Then close everything.",
+ play:stack(["<table>","<tr>","<td>Bows</td>","<td>Beads</td>","</tr>","</table>"],"<style>table{border:6px solid #b5764a;border-radius:8px;padding:8px;min-width:140px;min-height:40px}tr{background:#ffe3f1}td{border:2px dashed #d6247a;padding:8px}</style>",
+  ["Think big to small: unit, shelf, box.",["Start with the whole shelf unit.","Now open one shelf. That is a row.","Put the Bows box on first.","Beads go next to the bows.","The boxes are in. Close the shelf (the row).","Last one! Close the whole unit."]]),
+ task:"Make a table with one row. Put 2 things your shop sells in 2 boxes.",start:"",keys:["table","tr","td"],
+ check:[C.table,C.tr,C.two],file:"shelf.html",hw:"A table with one row of 3 things you would sell."},
+{n:"Dress the Table 🎀",say:"Our shelf looks a bit bare. border is its outfit! It goes inside the opening table tag and draws the lines.",
+ warm:["Which tag makes one shelf (a row)?",["<tr>","<td>","<table>"],["td is a box, and table is the whole unit.","The r in the tag stands for row."]],
+ code:'<table border="1">\n<tr>\n<td>Bows</td>\n<td>Beads</td>\n</tr>\n</table>',how:"Dress up the table!",play:dress,
+ task:"Here is your shelf. Add a border so we can see the lines.",start:"<table>\n<tr>\n<td>Bows</td>\n<td>Beads</td>\n</tr>\n</table>",from:0,keys:["table","tr","td","border"],
+ check:[C.table,C.tr,C.two,C.border],file:"border.html",hw:"A table with a border and one row of 3 favourite snacks."},
+{n:"Treasure Grid 💎",say:"One shelf is not enough! For a new shelf, close the row and open a new tr. Each tr is a new row, going down.",
+ warm:["Which one closes a paragraph?",["</p>","<p>","<br>"],["A closing tag has something extra.","Look for the / sign."]],
+ code:'<table border="1">\n<tr>\n<td>Bow</td>\n<td>500</td>\n</tr>\n<tr>\n<td>Beads</td>\n<td>300</td>\n</tr>\n</table>',how:"I hid 3 gems. Rows go down. Boxes go across.",play:treasure,
+ task:"Make a price table with 3 rows. In each row, put a thing and its price. Give it a border.",start:"",keys:["table","tr","td","border"],
+ check:[C.table,C.tr,C.two,C.three,C.border],file:"prices.html",hw:"A table with a border and 4 rows: 4 things and their prices."},
+{n:"Crown the Top Row 👑",say:"How do shoppers know which part is the price? Give the top boxes a crown! th is a heading box. Its words are bold.",
+ warm:["Which tag makes a word bold?",["<strong>","<em>","<hr>"],["em makes words slanted.","Think of a word that is powerful!"]],
+ code:'<table border="1">\n<tr>\n<th>Item</th>\n<th>Price</th>\n</tr>\n<tr>\n<td>Bow</td>\n<td>500</td>\n</tr>\n</table>',how:"Give out the crowns!",play:crown,
+ task:"Add a heading row at the top of your price table. Use th for Item and Price.",start:'<table border="1">\n<tr>\n<td>Bow</td>\n<td>500</td>\n</tr>\n<tr>\n<td>Beads</td>\n<td>300</td>\n</tr>\n</table>',from:2,keys:["table","tr","th","td","border"],
+ check:[C.table,C.tr,C.th,C.rest,C.border],file:"pricelist.html",hw:"A price list with an h1 shop name, a heading row and 4 things."},
+{n:"Magic Typing Box ✏️",say:"Shoppers want to tell us things! input makes a box they can type in, like when you type a message. It has no closing tag.",
+ warm:["Which tag is a heading box in a table?",["<th>","<td>","<tr>"],["td is a normal box.","The h stands for heading."]],
+ code:"<h2>Your name</h2>\n<input>",how:"Let's try one!",play:typing,
+ task:"Ask your shoppers a question with h2. Put a typing box under it.",start:"",keys:["h2","p","input"],
+ check:[[d=>count(d,"h2")>0,"Ask your question first.","Write your question inside an h2."],[d=>d.querySelector(plain),"Where will the shopper type?","Add an input tag under your question."]],file:"box.html",hw:"A page with 2 h2 questions and a typing box under each one."},
+{n:"Name Tags 🏷️",say:"An empty box is confusing! A label is its name tag. Write the words, then put the input inside the label too.",
+ warm:["Which tag needs NO closing tag?",["<input>","<p>","<td>"],["Two of these hold words inside.","It is the one that makes a typing box."]],
+ code:"<label>Your name <input></label>",how:"Help me fix the name tags!",play:pairs,
+ task:"Make 2 boxes. Give each one its own name tag.",start:"",keys:["p","label","input"],
+ check:[[d=>d.querySelectorAll("input").length>1,"I need 2 typing boxes.","Use the input tag twice."],[d=>tagged(d,"input")>1,"Each box needs its own name tag.","Put words and an input between the opening and closing label tags. Do it twice."]],file:"labels.html",hw:"3 boxes with name tags, asking about a friend's favourite things. Use br between them."},
+{n:"The Right Box 🎁",say:"Boxes can be clever! type tells the box what to expect. number is for counting. date opens a calendar.",
+ warm:["Which tag is the name tag for a box?",["<label>","<title>","<input>"],["title is for the browser tab.","You stick this one on a gift or a jar."]],
+ code:'<label>Age <input type="number"></label>\n<br>\n<label>Birthday <input type="date"></label>',how:"Run the shop! Pick the best box for each question.",play:shop,
+ task:"Ask for a name, an age and a birthday. Use the right box for each, with name tags.",start:"",keys:["label","input","type","br"],
+ check:[[d=>tagged(d,plain)>0,"Start with the name box.","Make a label with a plain input inside."],[d=>tagged(d,"input[type=number]")>0,"The age box should want a number.","Inside an input tag, write type=\"number\". Keep it in a label."],[d=>tagged(d,"input[type=date]")>0,"The birthday box should show a calendar.","Inside an input tag, write type=\"date\". Keep it in a label."]],file:"birthday.html",hw:"A birthday club page: h1, then a name, an age and a birthday box, all with name tags."},
+{n:"Pack the Bag 👜",say:"Want bows AND beads? Tick them both! type=\"checkbox\" makes a small box you can tick.",
+ warm:["Which box is best for a birthday?",['<input type="date">','<input type="number">',"<input>"],["A birthday is a day on the calendar.","Which word means a day?"]],
+ code:'<label><input type="checkbox"> Bows</label>\n<label><input type="checkbox"> Beads</label>',how:"A shopper left an order. Pack the bag!",play:pack,
+ task:"Make 3 tick boxes for things shoppers can add to their bag. Give each one a name tag.",start:"",keys:["h2","label","input","type","br"],
+ check:[[d=>d.querySelector("input[type=checkbox]"),"I can't see a tick box yet.","Inside an input tag, write type=\"checkbox\". Check the spelling."],[d=>tagged(d,"input[type=checkbox]")>2,"I need 3 tick boxes, each with a name.","Each label needs a tick box and a word inside. Make 3 labels."]],file:"extras.html",hw:"An h2 that says Party bag, and 5 tick boxes for things to put in it."},
+{n:"Pick One 🍭",say:"Sometimes you can only pick one, like one ice cream flavour. select is the drop-down. Each option is one choice.",
+ warm:["Which tag is one item in a list?",["<li>","<ul>","<hr>"],["ul goes around the whole list.","It is short for list item."]],
+ code:"<label>Flavour\n<select>\n<option>Vanilla</option>\n<option>Mango</option>\n</select>\n</label>",how:"Bugs got into our drop-downs! Can you catch them?",play:detective,
+ task:"Make a drop-down with 3 colours or sizes. Put it in a label with a name.",start:"",keys:["label","select","option"],
+ check:[[d=>d.querySelector("select"),"I can't see a drop-down yet.","Start with the select tag."],[d=>count(d,"select option")>2,"I need 3 choices.","Put 3 option tags inside select, with a word in each."],[d=>tagged(d,"select")>0,"What is the drop-down for? Give it a name tag.","Put a label around it, with words before the select."]],file:"choose.html",hw:"2 drop-downs with name tags: one for size and one for colour."},
+{n:"Seal the Envelope 💌",say:"form is an envelope that holds all your questions. button is what shoppers press at the end. Our button is just for practice. It won't send anything yet!",
+ warm:["Which tag is one choice in a drop-down?",["<option>","<select>","<label>"],["select is the whole drop-down.","When you can choose, you have an..."]],
+ code:"<form>\n<label>Name <input></label>\n<button>Order now</button>\n</form>",how:"Pack the envelope! Open it, add the question, add the button, then close it.",
+ play:stack(["<form>","<label>Name <input></label>","<button>Order now</button>","</form>"],"<style>form{border:4px solid #d6247a;border-radius:8px;padding:10px;min-height:30px}</style>",
+  ["What do you do first with an envelope?",["Open the envelope first.","Put the question in next.","Now the button to press.","Time to close the envelope."]]),
+ task:"Make an order form. Put a box with a name tag and a button inside the form.",start:"",keys:["form","label","input","type","button","br"],
+ check:[[d=>d.querySelector("form"),"Where is the envelope?","Put a form tag around everything."],[d=>[...d.querySelectorAll("form label")].some(l=>l.querySelector("input")&&full(l)),"The envelope needs a question.","Inside the form, add a label with words and an input."],[d=>count(d,"form button")>0,"What will shoppers press?","Inside the form, add a button with a word on it."]],file:"order.html",hw:"An order form with a name, how many (number), a drop-down and a button."},
+{n:"Grand Opening 🎉",say:"It's opening day! There is nothing new here. You know all of it already. Let's put your shop together!",
+ warm:["Which tag goes around ALL the questions?",["<form>","<label>","<table>"],["A table holds prices, not questions.","It is the envelope!"]],
+ code:'<h1 style="color: purple">My Shop</h1>\n<p>Welcome in!</p>',how:"Warm up your memory first.",play:memory,
+ task:"Build your shop page! You need a coloured h1, a price table with a heading row and a border, and an order form with 2 boxes and a button.",start:"",keys:["h1","style","p","table","border","tr","th","td","form","label","input","type","select","option","button","br","strong"],
+ check:[[d=>count(d,"h1")>0,"What is your shop called?","Put the shop name in an h1."],[d=>d.querySelector("[style*=color]"),"Add a splash of colour!","Inside the opening h1 tag, use style with color and a colour name."],C.table,C.th,C.rest,C.border,[d=>d.querySelector("form"),"Now shoppers need an order form.","Add a form under the table."],[d=>[...d.querySelectorAll("form label")].filter(l=>l.querySelector("input,select")).length>1,"Your form needs 2 questions.","Inside the form, make 2 labels with a box in each."],[d=>count(d,"form button")>0,"What will shoppers press?","Add a button inside the form."]],file:"boutique.html",hw:"Type your shop page again. Add 2 more things to the price table and a tick box to the form."}
+];
+
+/* ---------- the Laptop Mission ---------- */
+const M={file:"my-shop.html",build:"Open your very own shop! It can sell anything: cakes, books, shoes, even pet toys. Make it different from the game.",list:[
+"html, head and body, with a title in the head","An h1 with the shop name, and a p to say welcome","Some colour, using style","A table with a border","A heading row made with th","At least 3 things and their prices","A form with a name tag (label) on every box","A box for a name, a number box and a date box","A tick box and a drop-down with 3 choices","A button at the end of the form"]};
+
+/* ---------- the game ---------- */
+let name=get("name")||"",done=Math.min(+get("g3_done")||0,L.length);
+function gems(){$("gems").textContent="💎".repeat(done)+"🤍".repeat(L.length-done)}
+function screen(html,words){app.innerHTML=html;$("say").textContent=words;$("face").textContent="🐰";gems();scrollTo(0,0)}
+function react(text,bad){$("msg").textContent=text;$("face").textContent=bad?"🙈":"🥳";tone(bad?[220,180]:[523,659,784]);
+  const c=app.querySelector(".card");c.style.animation="none";c.classList.remove("shake");if(bad){void c.offsetWidth;c.style.animation="";c.classList.add("shake")}}
+function home(){const all=done===L.length;
+  screen('<div class="card">'+(all?'<div class="pop">👑🛍️</div><button class="go" id="mis">💻 Laptop Mission</button>':'')+
+    L.map((l,i)=>'<button class="go" data-i="'+i+'"'+(i>done?' disabled':'')+'>'+(i<done?'💎 ':i>done?'🔒 ':'✨ ')+(i+1)+'. '+l.n+'</button>').join('')+'</div>',
+    all?"You run a real boutique now! Your Laptop Mission is waiting.":"Hi"+(name?" "+name:"")+"! Let's open a boutique. Win "+L.length+" gems to earn your crown.");
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>play(+b.dataset.i));
+  if(all)$("mis").onclick=mission}
+// Remembers wrong tries, so the first hint is small and the next one is clearer
+function game(next){let bad=0,over=false;return{
+  oops:h=>{if(!over)react(h[Math.min(bad++,h.length-1)],true)},yes:t=>{bad=0;react(t)},say:t=>$("msg").textContent=t,
+  win:()=>{if(over)return;over=true;react("Sparkling! ✨");const c=app.querySelector(".card");c.querySelectorAll("button").forEach(b=>b.disabled=true);setTimeout(()=>{if(c.isConnected)next()},1200)}}}
+function play(i){L[i].warm?warm(i):learn(i)}
+function warm(i){const [q,opts,hints]=L[i].warm;
+  screen('<div class="card"><h2>Remember me? 💭</h2><p><b>'+esc(q)+'</b></p><div id="c"></div><p id="msg" role="status"></p></div>',"Quick question before we start!");
+  const G=game(()=>learn(i));mix(opts).forEach(o=>btn($("c"),o,()=>o===opts[0]?G.win():G.oops(hints)))}
+function learn(i){const l=L[i];
+  screen('<div class="card"><h2>'+l.n+'</h2><p>You type this:</p><pre>'+esc(l.code)+'</pre><p>You get this:</p><div class="demo" id="show"></div><button class="go" id="ok">Let\'s play! 🎮</button></div>',l.say);
+  demo($("show"),l.code);$("ok").onclick=()=>{
+    screen('<div class="card"><h2>'+l.n+'</h2><div id="box"></div><p id="msg" role="status"></p></div>',l.how);l.play($("box"),game(()=>task(i)))}}
+const TAGS=["html","head","body","title","h1","h2","h3","p","strong","em","ul","li","a","table","tr","th","td","label","select","option","form","button"];
+const ATTR={border:' border=""',type:' type=""',style:' style=""'};
+function insert(ed,t){const a=ed.selectionStart,z=ed.selectionEnd,one=t==="input"||t==="br";
+  const o=ATTR[t]?ATTR[t].slice(0,-1):"<"+t+">",c=ATTR[t]?'"':one?"":"</"+t+">",mid=ed.value.slice(a,z);
+  ed.setRangeText(o+mid+c,a,z,"end");if(a===z)ed.selectionStart=ed.selectionEnd=ed.selectionEnd-c.length;ed.focus();ed.oninput()}
+function homework(i){if($("hw"))return;const l=L[i];
+  $("nx").insertAdjacentHTML("beforebegin",'<div id="hw" class="line hw"><b>💻 Homework in VS Code</b><br>File: <code>'+l.file+'</code><br>'+esc(l.hw)+'<br>1. Open My Web Studio and make the file.<br>2. Start with html, head, title and body, like in Game 2.<br>3. Type the code yourself and press Ctrl + S.<br>4. Double-click the file to see it in your browser.<br>5. Send 2 pictures on WhatsApp: your code and your page.</div>')}
+function task(i){const l=L[i],last=i===L.length-1,misses={};
+  screen('<div class="card"><h2>Your turn 💻</h2><p>'+esc(l.task)+'</p><div id="keys"></div><textarea id="ed" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Your code"></textarea><p>Your page. Try it out!</p><iframe id="pv" sandbox="" title="Preview"></iframe><p id="msg" role="status"></p><button class="go" id="chk">✅ Check my work</button><button class="go" id="nx" hidden></button><button class="go" id="bk">Back to levels</button></div>',
+    l.keys.some(k=>ATTR[k])?"You type it now! Buttons without < > go inside a tag, before its >.":"You type it now! The buttons can help you.");
+  const ed=$("ed"),clean=()=>ed.value.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
+  const show=()=>{$("pv").srcdoc="<style>input,select,button{font-size:16px}</style>"+clean();put("g3_code"+i,ed.value)};
+  l.keys.forEach(t=>btn($("keys"),ATTR[t]?ATTR[t].trim():"<"+t+">",()=>insert(ed,t)));
+  ed.value=get("g3_code"+i)||(l.from!==undefined&&get("g3_code"+l.from))||l.start;ed.oninput=show;show();
+  const ready=()=>{$("nx").hidden=false;$("nx").textContent=last?"💻 Laptop Mission":"Next level ➜";$("nx").onclick=()=>last?mission():play(i+1);homework(i)};
+  if(i<done)ready();
+  $("bk").onclick=home;
+  const no=(key,h)=>{misses[key]=(misses[key]||0)+1;react("🐰 "+h[misses[key]>1?1:0],true)};
+  $("chk").onclick=()=>{const s=clean();if(!s.trim())return react("🐰 Type your code in the box first.",true);
+    const d=new DOMParser().parseFromString(s,"text/html"),num=r=>(s.match(new RegExp(r,"gi"))||[]).length;
+    const odd=TAGS.find(t=>num("<"+t+"(\\s[^<>]*)?>")!==num("</"+t+"\\s*>"));
+    if(odd)return no("pair",["A tag has lost its partner! Look for a missing closing tag, / or >.","Look at your "+odd+" tags. Count the opening ones and the closing ones."]);
+    const k=l.check.findIndex(c=>!c[0](d,s));if(k>=0)return no(k,l.check[k].slice(1));
+    done=Math.max(done,i+1);put("g3_done",done);gems();react("");$("msg").innerHTML='<span class="pop">💎</span> You won a gem!';$("say").textContent="Yay, clever girl! Your homework is under your page.";party();ready()}}
+function mission(){let ticks=(get("g3_mission")||"").padEnd(M.list.length,"0").split("");
+  screen('<div class="card"><h2>💻 Laptop Mission</h2><p>'+M.build+'</p><p>📁 Folder: <b>My Web Studio</b><br>📄 File: <code>'+M.file+'</code></p><h3>Tick each one when it is on your page</h3>'+
+    M.list.map((t,k)=>'<label class="tick"><input type="checkbox" data-k="'+k+'"'+(ticks[k]==="1"?" checked":"")+'><span>'+esc(t)+'</span></label>').join("")+
+    '<p id="msg" role="status"></p><h3>What to do</h3><ol><li>Open VS Code on your laptop.</li><li>Click File, then Open Folder. Pick My Web Studio.</li><li>Click New File. Name it <code>'+M.file+'</code>.</li><li>Type your code yourself. No copying!</li><li>Press Ctrl + S to save.</li><li>Open the My Web Studio folder and double-click the file. It opens in your browser.</li><li>To change something, edit it, save it, then refresh the page.</li></ol><div class="line hw"><b>📸 Send 2 pictures on WhatsApp</b><br>1. Your code in VS Code.<br>2. Your page in the browser.</div><button class="go" id="bk">Back to levels</button></div>',
+    "You did it! This last mission is on your laptop. I believe in you!");
+  app.querySelectorAll("[data-k]").forEach(b=>b.onchange=()=>{ticks[b.dataset.k]=b.checked?"1":"0";put("g3_mission",ticks.join(""));
+    if(!ticks.includes("0")){react("All ticked! Now send your 2 pictures. 📸");party()}else{$("msg").textContent="";tone([660])}});
+  $("bk").onclick=home}
+
+/* ---------- sound, confetti, colours ---------- */
+let mute=false,ac;
+function tone(fs){if(mute)return;try{ac=ac||new AudioContext();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+function party(){for(let i=0;i<30;i++){const b=document.createElement("span");b.className="bit";b.textContent=["💖","✨","🛍️","🎀","💎"][i%5];b.style.left=Math.random()*90+"vw";b.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(b);setTimeout(()=>b.remove(),2800)}}
+document.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{document.documentElement.style.setProperty("--pink",d.style.getPropertyValue("--c"));tone([660,880])});
+$("snd").onclick=()=>{mute=!mute;$("snd").textContent=mute?"🔇":"🔊"};
+home();
+</script>
+</body>
+</html>

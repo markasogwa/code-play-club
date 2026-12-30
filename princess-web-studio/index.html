@@ -82,9 +82,10 @@ const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 function el(h){app.innerHTML=h}
 function gems(){document.getElementById("gems").textContent="💎".repeat(done)+"🤍".repeat(L.length-done)}
 function home(){gems();
-el('<div class="card">'+(done==L.length?'<div class="pop">👑✨</div><p>You are a Web Princess! Show your teacher your dream page.</p>':'<p>Hi'+(name?' '+esc(name):'')+'! Win all six gems to earn your crown.</p>')+
+el('<div class="card">'+(done==L.length?'<div class="pop">👑✨</div><p>You are a Web Princess! Show your teacher your dream page.</p><button class="go" id="mis">💻 Laptop Mission</button>':'<p>Hi'+(name?' '+esc(name):'')+'! Win all six gems to earn your crown.</p>')+
 L.map((l,i)=>'<button class="go" data-i="'+i+'"'+(i>done?' disabled':'')+'>'+(i<done?'💎 ':i>done?'🔒 ':'✨ ')+l.n+'</button>').join('')+'</div>');
-app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>play(+b.dataset.i))}
+app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>play(+b.dataset.i));
+if($("mis"))$("mis").onclick=mission}
 function play(i){const l=L[i];let step=0;
 function next(){const set=l.q||l.o;if(step>=set.length)return task(i);
 el('<div class="card"><h2>'+l.n+'</h2><p>'+esc(l.t)+'</p>'+(l.q?'<p><b>'+esc(set[step][0])+'</b></p>':'<div class="line"><code id="line"></code></div>')+'<div id="c"></div><p id="msg" role="status"></p></div>');
@@ -109,7 +110,8 @@ if(open){msg.textContent="Check your "+open+" tags. Each one needs an opening an
 if(miss){msg.textContent="Not yet! You need "+miss[1]+" of: "+miss[0].split(/[\[:]/)[0]+(miss[0].includes("[")?" (with its details filled in)":"");return}
 if(i==0){name=d.querySelector("h1").textContent.trim().slice(0,30);try{localStorage.setItem("name",name)}catch(e){}}
 done=Math.max(done,i+1);try{localStorage.setItem("done",done)}catch(e){}
-gems();msg.innerHTML='<span class="pop">💎</span> You won a gem!';document.getElementById("bk").textContent="Next game"}}
+gems();msg.innerHTML='<span class="pop">💎</span> You won a gem!';document.getElementById("bk").textContent="Next game";
+if(i==L.length-1){$("bk").textContent="💻 Laptop Mission";$("bk").onclick=mission}}}
 const $=id=>document.getElementById(id);let mute=false,ac;
 function tone(fs){if(mute)return;try{ac=ac||new AudioContext();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
 function party(){for(let i=0;i<30;i++){const b=document.createElement("span");b.className="bit";b.textContent=["💖","✨","🌸","🎀","💎"][i%5];b.style.left=Math.random()*95+"vw";b.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(b);setTimeout(()=>b.remove(),2800)}}
@@ -124,6 +126,21 @@ new MutationObserver(()=>{const ed=$("ed");if(!ed||$("keys"))return;const k=docu
 ed.before(k)}).observe($("app"),{subtree:true,childList:true});
 document.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{document.documentElement.style.setProperty("--pink",d.style.getPropertyValue("--c"));tone([660,880])});
 $("snd").onclick=e=>{mute=!mute;e.target.textContent=mute?"🔇":"🔊"};
+/* Laptop Mission: shown after the last level */
+const M={file:"my-world.html",build:"Make a page all about your world and your favourite things!",list:["A big title, using h1","2 sentences about you, each in its own p","A list of 3 or more favourite things, using ul and li","A link to a website you like, using a and href","A picture, using img and src","Words that describe the picture, using alt","Every tag that needs a partner has its closing tag"]};
+function mission(){let saved="";try{saved=localStorage.getItem("g1_mission")||""}catch(e){}
+const ticks=saved.padEnd(M.list.length,"0").split("");
+el('<div class="card"><h2>💻 Laptop Mission</h2><p>'+M.build+'</p><p>📁 Folder: <b>My Web Studio</b><br>📄 File: <code>'+M.file+'</code></p><div class="line" style="word-break:normal"><b>🌸 You need a picture</b><br>Save this flower, then move flower.png from Downloads into My Web Studio. On a phone? Save it, then send it to your laptop.<br><button id="fl">Save my flower picture</button></div><h3>Tick each one when it is on your page</h3>'+
+M.list.map((t,k)=>'<label style="display:flex;gap:.7rem;align-items:center;padding:.45rem 0"><input type="checkbox" style="width:1.5rem;height:1.5rem;flex:none" data-k="'+k+'"'+(ticks[k]=="1"?' checked':'')+'><span>'+t+'</span></label>').join('')+
+'<h3>What to do</h3><ol><li>Open VS Code on your laptop.</li><li>Click File, then Open Folder. Pick My Web Studio.</li><li>Click New File. Name it <code>'+M.file+'</code>.</li><li>Type your code yourself. No copying!</li><li>Press Ctrl + S to save.</li><li>Open the My Web Studio folder and double-click the file. It opens in your browser.</li><li>To change something, edit it, save it, then refresh the page.</li></ol><div class="line" style="word-break:normal"><b>📸 Send 2 pictures on WhatsApp</b><br>1. Your code in VS Code.<br>2. Your page in the browser.</div><button class="go" id="bk">Back to games</button></div>');
+$("face").textContent="🐰";$("say").textContent="You did it! This last mission is on your laptop. I believe in you!";scrollTo(0,0);
+app.querySelectorAll("[data-k]").forEach(b=>b.onchange=()=>{ticks[b.dataset.k]=b.checked?"1":"0";try{localStorage.setItem("g1_mission",ticks.join(""))}catch(e){}
+if(ticks.includes("0"))tone([660]);else{$("face").textContent="🥳";$("say").textContent="All ticked! Now send your 2 pictures.";tone([523,659,784]);party()}});
+$("fl").onclick=()=>{const c=document.createElement("canvas"),x=c.getContext("2d");c.width=c.height=240;
+const spot=(a,b,r,f)=>{x.fillStyle=f;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+for(let k=0;k<5;k++)spot(120+58*Math.sin(k*1.2566),120-58*Math.cos(k*1.2566),46,"#ff8cc6");spot(120,120,34,"#ffd84d");
+const a=document.createElement("a");a.download="flower.png";a.href=c.toDataURL("image/png");a.click()};
+$("bk").onclick=home}
 home();
 </script>
 </body>
