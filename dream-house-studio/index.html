@@ -53,25 +53,39 @@ body{background-image:radial-gradient(var(--soft) 3px,transparent 4px);backgroun
 </main>
 <script>
 const L=[
-{n:"Build-a-Doll House 🏠",t:"Every page is a house: html is the whole house, head holds hidden notes, body holds what you see.",
+{n:"Build-a-Doll House 🏠",t:"A web page is like a house. The house has 2 rooms. The head is a secret room for notes. The body is the room visitors see.",pic:1,
+steps:["Open the house: <html>","Open and close the secret room: <head> then </head>","Open the visitors' room: <body>","Write one sentence. Say anything you like!","Close the room, then the house: </body> then </html>"],
+keys:["html","head","body"],hints:["Open the front door first. Which tag is the whole house?","Go into the secret room first.","Nothing goes in the secret room yet. Close it.","Now open the room visitors see.","Visitors need something to read!","Finished in this room. Close the body.","Last one! Close the whole house."],
 o:[["<html>","<head>","</head>","<body>","Hello!","</body>","</html>"]],
 task:"Type a full page: html, head, body and one sentence in the body.",start:"",need:[],src:["html","head","body"],file:"house.html",hw:"A full page with html, head, body and one sentence."},
-{n:"Name That Tab 🏷️",t:"The <title> goes inside head. It names the browser tab.",
+{n:"Name That Tab 🏷️",t:"Look at the top of your browser. Each tab has a name. The title tag gives your page its name. It lives in the secret room, the head.",pic:1,
+steps:["Find the empty line between <head> and </head>. Tap there.","Add a title tag. Write your page's name inside it.","Find the empty line between <body> and </body>. Tap there.","Add an h1 with a heading inside it."],
+keys:["title","h1","p"],hints:["It is a note about the page, so it hides in the secret room."],
 q:[["Where does <title> go?",["Inside head","Inside body","After </html>"]]],
 task:"Give the page a title and a heading.",start:"<html>\n<head>\n\n</head>\n<body>\n\n</body>\n</html>",need:[["h1",1]],src:["title"],file:"tab.html",hw:"A page with your own title and a heading."},
-{n:"Big and Little Sisters 👭",t:"h1 is the biggest heading. h2 is smaller and h3 is smaller still.",
+{n:"Big and Little Sisters 👭",t:"Headings are like 3 sisters. h1 is the biggest. h2 is the middle one. h3 is the smallest. A bigger number means smaller writing!",
+steps:["Write one h1: My Hobbies.","Write an h2 with your first hobby.","Under it, write a p about that hobby.","Do the h2 and the p again for your second hobby."],
+keys:["h1","h2","h3","p"],hints:["Number 1 is the big sister!","The biggest number has the smallest writing."],
 q:[["Which is the biggest?",["<h1>","<h2>","<h3>"]],["Which is the smallest?",["<h3>","<h1>","<h2>"]]],
 task:"Make one h1 and two h2 headings about your hobbies, with a p under each h2.",start:"",need:[["h1",1],["h2",2],["p",2]],file:"hobbies.html",hw:"One h1, two h2 and a short sentence under each h2."},
-{n:"Sparkle Words ✨",t:"<strong> makes words bold. <em> makes words slanted.",
+{n:"Sparkle Words ✨",t:"Some words need extra sparkle! strong makes a word thick and dark. We call that bold. em makes a word lean over. We call that slanted.",
+steps:["Read the sentence already in the box.","Put <strong> before one word and </strong> after it.","Put <em> before a different word and </em> after it.","Look at your page. Can you see both words change?"],
+keys:["p","strong","em"],hints:["Bold words look strong!","It is the short one with 2 letters."],
 q:[["Which makes a word bold?",["<strong>","<em>","<h1>"]],["Which makes a word slanted?",["<em>","<strong>","<p>"]]],
 task:"Write a sentence with one bold word and one slanted word.",start:"<p>I love dancing</p>",need:[["strong",1],["em",1]],file:"sparkle.html",hw:"Three sentences using strong and em."},
-{n:"Neat and Tidy 🧺",t:"<br> starts a new line. <hr> draws a line across the page. Neither needs a closing tag.",
+{n:"Neat and Tidy 🧺",t:"Pressing Enter in your code does not make a new line on the page! You need br for that. hr draws a long line across the page, like a ruler.",
+steps:["Under the h1, write the day of your party.","Add <br>, then write the time.","Add <hr> to draw a line.","Under the line, write a goodbye message."],
+keys:["h1","p","br","hr"],hints:["The h can remind you of horizontal, which means lying flat.","It is short for break. It breaks the line in two."],
 q:[["Which draws a line across the page?",["<hr>","<br>","<p>"]],["Which starts a new line?",["<br>","<hr>","<em>"]]],
 task:"Make an invitation using br and hr.",start:"<h1>You are invited!</h1>\n",need:[["br",1],["hr",1]],file:"invite.html",hw:"An invitation using br and hr."},
-{n:"Colour Party 🎨",t:"style adds colour inside an opening tag, like style=\"color: red\" or style=\"background-color: pink\".",
+{n:"Colour Party 🎨",t:"Time to paint! style goes inside an opening tag. color paints the words. background-color paints behind the words.",
+steps:["Find style=\"\" in the body tag. Tap between the 2 quote marks.","Type background-color: and then a colour you love.","Find style=\"\" in the h1 tag. Tap between its quote marks.","Type color: and then a different colour."],
+keys:["h1","p","br","hr"],hints:["Look for style, then = and quote marks around the colour."],
 q:[["Which makes the words purple?",['<p style="color: purple">','<p color purple>','<style p="purple">']]],
 task:"Give your page a background colour and your heading a text colour.",start:'<body style="">\n<h1 style="">My Party</h1>\n</body>',need:[["h1",1]],re:[["background-color: pink",/background(-color)?\s*:\s*\w+/i],["color: purple",/(^|[^-])color\s*:\s*\w+/i]],file:"colour.html",hw:"Your invitation with text and background colours."},
-{n:"Party Page 🎂",t:"Bonus! Use everything you know. No new tags.",
+{n:"Party Page 🎂",t:"You know everything here already! We will build the page one small step at a time.",pic:1,
+steps:["Build the house: html, head and body.","In the head, add a title.","In the body, add an h1. Put a style with a color inside its opening tag.","Under the h1, add a p with a birthday message.","Make one word in your message bold."],
+keys:["html","head","title","body","h1","h2","p","strong","em","br","hr"],hints:["Think of the name on the tab at the top of the browser."],
 q:[["Which tag names the browser tab?",["<title>","<h1>","<head>"]]],
 task:"Build a birthday page for a friend: title, h1, a paragraph, a bold word and a colour.",start:"",need:[["h1",1],["p",1],["strong",1],["[style*=color]",1]],src:["title"],file:"party.html",hw:"A birthday page using everything you learned."}
 ];
@@ -82,24 +96,42 @@ const app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 function el(h){app.innerHTML=h}
+// Lists each piece of code with its meaning in plain words
+const parts=w=>w.map(([a,b])=>'<p style="margin:.6rem 0"><code style="background:var(--soft);border-radius:6px;padding:.15rem .4rem;font-weight:700">'+esc(a)+'</code><br>'+esc(b)+'</p>').join("");
+const remind=w=>'<details style="margin:.6rem 0"><summary style="cursor:pointer;font-weight:700;padding:.4rem 0">💡 Remind me what the code means</summary>'+parts(w)+'</details>';
+// One lesson per level: x is the example, w explains each piece
+const E=[
+{"x":"<html>\n<head>\n</head>\n<body>\nHello!\n</body>\n</html>","w":[["<html>","The whole house. Everything goes inside it."],["<head>","A hidden room for notes about the page. Visitors do not see it."],["<body>","The room visitors see. Your words go here."],["</head> </body> </html>","Close each room before you leave. The house closes last."]]},
+{"x":"<html>\n<head>\n<title>My Page</title>\n</head>\n<body>\n<h1>Hello!</h1>\n</body>\n</html>","w":[["<title>My Page</title>","The name on the browser tab, at the very top of the screen. You will not see it on the page itself."],["<head>","title always goes in here."],["<h1>Hello!</h1>","The big heading on the page. It goes in the body."]]},
+{"x":"<h1>My Hobbies</h1>\n<h2>Dancing</h2>\n<p>I dance on Fridays.</p>\n<h3>My best move</h3>","w":[["<h1>","The big sister. Use it once, for the name of the page."],["<h2>","The middle sister. Use it for each part of the page."],["<h3>","The little sister. Use it for a small part inside an h2 part."]]},
+{"x":"<p>I <strong>love</strong> cake. It is <em>so</em> sweet!</p>","w":[["<strong>love</strong>","Makes just this word bold, which means thick and dark."],["<em>so</em>","Makes just this word slanted, so it leans over."],["<p>","The whole sentence is still inside one p."]]},
+{"x":"<p>Saturday<br>4 o'clock</p>\n<hr>\n<p>See you there!</p>","w":[["<br>","Jump to a new line, like pressing Enter."],["<hr>","Draw a line across the whole page."],["No closing tag","br and hr have no words inside, so there is nothing to close."]]},
+{"x":"<body style=\"background-color: pink\">\n<h1 style=\"color: purple\">Hello</h1>\n</body>","w":[["style","Means: here is how it should look. It goes inside the opening tag."],["color: purple","Changes the colour of the words."],["background-color: pink","Changes the colour behind the words. On body, it paints the whole page."],["color","Code uses this spelling, with no u."]]},
+{"x":"<html>\n<head>\n<title>Party</title>\n</head>\n<body>\n<h1>Party time!</h1>\n<p>Bring a <strong>big</strong> smile.</p>\n</body>\n</html>","w":[["<title>","The name on the browser tab. It goes in the head."],["<h1> and <p>","The big heading and the sentence. They go in the body."],["<strong>","Makes one word bold."],["style=\"color: red\"","Adds colour. Put it inside an opening tag."]]}
+];
+// A picture of the page as a house with two rooms
+const house='<div role="img" aria-label="The html house holds two rooms: head and body" style="border:4px solid var(--pink);border-radius:14px;padding:.6rem;margin:.8rem 0"><b>🏠 html</b>: the whole house<div style="border:3px dashed var(--ink);border-radius:10px;padding:.5rem;margin:.5rem 0"><b>🤫 head</b>: secret notes. The title lives here.</div><div style="background:var(--ok);border-radius:10px;padding:.9rem .5rem"><b>👀 body</b>: what visitors see. Your words live here.</div></div>';
+function learn(i){const e=E[i];
+el('<div class="card"><h2>'+L[i].n+'</h2><p>'+esc(L[i].t)+'</p>'+(L[i].pic?house:'')+'<p><b>You type this:</b></p><div class="line" style="white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere"><code>'+esc(e.x)+'</code></div><p><b>You get this:</b></p><iframe id="ex" sandbox="" title="Example page" style="height:9rem"></iframe><p><b>What each part means:</b></p>'+parts(e.w)+'<button class="go" id="ok">I get it. Let’s play! 🎮</button></div>');
+$("ex").srcdoc=e.x.replace(/flower\.png/g,flower);$("face").textContent="🐰";$("say").textContent="Read this with me first. Take your time!";scrollTo(0,0);$("ok").onclick=()=>play(i)}
 function gems(){document.getElementById("gems").textContent="💎".repeat(done)+"🤍".repeat(L.length-done)}
 function home(){gems();
 el('<div class="card">'+(done==L.length?'<div class="pop">👑✨</div><p>You are a Web Princess! Show your teacher your dream page.</p><button class="go" id="mis">💻 Laptop Mission</button>':'<p>Hi'+(name?' '+esc(name):'')+'! Win all seven gems to earn your crown.</p>')+
 L.map((l,i)=>'<button class="go" data-i="'+i+'"'+(i>done?' disabled':'')+'>'+(i<done?'💎 ':i>done?'🔒 ':'✨ ')+l.n+'</button>').join('')+'</div>');
-app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>play(+b.dataset.i));
+app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i));
 if($("mis"))$("mis").onclick=mission}
 function play(i){const l=L[i];let step=0;
 function next(){const set=l.q||l.o;if(step>=set.length)return task(i);
-el('<div class="card"><h2>'+l.n+'</h2><p>'+esc(l.t)+'</p>'+(l.q?'<p><b>'+esc(set[step][0])+'</b></p>':'<div class="line"><code id="line"></code></div>')+'<div id="c"></div><p id="msg" role="status"></p></div>');
+el('<div class="card"><h2>'+l.n+'</h2><p>'+esc(l.t)+'</p>'+(l.o?'<p><b>Tap the pieces in order to build the house.</b></p>':'')+(l.q?'<p><b>'+esc(set[step][0])+'</b></p>':'<div class="line"><code id="line"></code></div>')+'<div id="c"></div><p id="msg" role="status"></p></div>');
 const c=document.getElementById("c"),msg=document.getElementById("msg");let at=0,built="";
 const opts=l.q?set[step][1]:set[step];
 mix(opts.map((v,k)=>[v,k])).forEach(([v,k])=>{const b=document.createElement("button");b.textContent=v;c.appendChild(b);
-b.onclick=()=>{if(k!==(l.q?0:at)){msg.textContent="Almost! Try again 💕";return}
+b.onclick=()=>{if(k!==(l.q?0:at)){msg.textContent="Almost! "+l.hints[l.q?step:at];return}
 if(!l.q){b.disabled=true;built+=v;document.getElementById("line").textContent=built;if(++at<opts.length){msg.textContent="Yes!";return}}
 msg.textContent="Sparkling! ✨";c.querySelectorAll("button").forEach(x=>x.disabled=true);step++;setTimeout(()=>{if(c.isConnected)next()},900)}})}
 next()}
 function task(i){const l=L[i];let saved=l.start;try{saved=localStorage.getItem("g2_code"+i)||l.start}catch(e){}
-el('<div class="card"><h2>Your turn 💻</h2><p>'+esc(l.task)+'</p>'+(i==0&&!name?'':'')+'<textarea id="ed" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your code"></textarea><p>Your page: <b id="tab"></b></p><iframe id="pv" sandbox="" title="Preview"></iframe><p id="msg" role="status"></p><button class="go" id="chk">Check my work</button><button class="go" id="bk">Back to games</button></div>');
+el('<div class="card"><h2>Practise here ✏️</h2><p>'+esc(l.task)+'</p><p><b>Do it step by step:</b></p><ol style="padding-left:1.4rem">'+l.steps.map(x=>'<li style="margin:.3rem 0">'+esc(x)+'</li>').join('')+'</ol>'+remind(E[i].w)+'<textarea id="ed" data-i="'+i+'" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your code"></textarea><p>Your page: <b id="tab"></b></p><iframe id="pv" sandbox="" title="Preview"></iframe><p id="msg" role="status"></p><button class="go" id="chk">Check my work</button><button class="go" id="bk">Back to games</button></div>');
 const ed=document.getElementById("ed"),pv=document.getElementById("pv"),msg=document.getElementById("msg");
 const clean=()=>ed.value.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
 const show=()=>{const m=clean().match(/<title>([^<]*)</i);document.getElementById("tab").textContent=m?"🏷️ "+m[1]:"";pv.srcdoc=clean().replace(/(["'])flower\.png\1/g,'"'+flower+'"');try{localStorage.setItem("g2_code"+i,ed.value)}catch(e){}};
@@ -107,17 +139,18 @@ ed.value=saved;ed.oninput=show;show();
 document.getElementById("bk").onclick=home;
 document.getElementById("chk").onclick=()=>{const s=clean(),d=new DOMParser().parseFromString(s,"text/html");
 const miss=l.need.find(([q,n])=>d.querySelectorAll(q).length<n);
-const open=["html","head","body","title","h1","h2","p","strong","em"].find(t=>(s.match(new RegExp("<"+t+"(\\s[^<>]*)?>","gi"))||[]).length!==(s.match(new RegExp("</"+t+"\\s*>","gi"))||[]).length);
-if(open){msg.textContent="Check your "+open+" tags. Each one needs an opening and a closing tag.";return}
+const num=x=>(s.match(new RegExp(x,"gi"))||[]).length,ups=t=>num("<"+t+"(\\s[^<>]*)?>"),downs=t=>num("</"+t+"\\s*>");
+const open=["html","head","body","title","h1","h2","h3","p","strong","em"].find(t=>ups(t)!==downs(t));
+if(open){msg.textContent="Check your "+open+" tags. I can see "+ups(open)+" opening and "+downs(open)+" closing. They should match.";return}
 const gone=(l.src||[]).find(t=>!new RegExp("<"+t+"[\\s>]","i").test(s));
-if(gone){msg.textContent="Not yet! Add the "+gone+" tag.";return}
+if(gone){msg.textContent="Not yet! I cannot find the "+gone+" tag. Look at the steps again.";return}
 const col=(l.re||[]).find(r=>!r[1].test(s));
-if(col){msg.textContent="Not yet! Try style with "+col[0];return}
-if(miss){msg.textContent="Not yet! You need "+miss[1]+" of: "+miss[0].split(/[\[:]/)[0]+(miss[0].includes("[")?" (with its details filled in)":"");return}
+if(col){msg.textContent="Not yet! I cannot see "+col[0].split(":")[0]+" with a colour after it. Check the spelling, and the : sign.";return}
+if(miss){msg.textContent=miss[0][0]=="["?"Not yet! Add a colour. Put style inside an opening tag.":"Not yet! You need "+miss[1]+" "+miss[0]+". I can see "+d.querySelectorAll(miss[0]).length+".";return}
 done=Math.max(done,i+1);try{localStorage.setItem("g2_done",done)}catch(e){}
-gems();msg.innerHTML='<span class="pop">💎</span> You won a gem!';document.getElementById("bk").textContent="Next game";
+gems();msg.innerHTML='<span class="pop">💎</span> You won a gem!';document.getElementById("bk").textContent="Next level";
 if(i==L.length-1){$("bk").textContent="💻 Laptop Mission";$("bk").onclick=mission}
-if(!$("hw"))$("bk").insertAdjacentHTML("beforebegin",'<div id="hw" class="line"><b>💻 Homework in VS Code</b><br>File: <code>'+l.file+'</code><br>'+l.hw+'<br>1. Open My Web Studio and make the file.<br>2. Type the code yourself and press Ctrl + S.<br>3. Double-click the file to see it in your browser.<br>4. Send 2 pictures: your code and your page.</div>')}}
+if(!$("hw"))$("bk").insertAdjacentHTML("beforebegin",'<div id="hw" class="line" style="word-break:normal;margin-top:.6rem"><b>💻 Homework: do this in VS Code</b><br>Not here in the game! Use the VS Code app on your laptop.<br><br><b>What to make:</b> '+l.hw+'<br><b>File name:</b> <code>'+l.file+'</code><ol style="padding-left:1.4rem;margin:.6rem 0 0"><li>Open the <b>VS Code</b> app on your laptop.</li><li>In VS Code, click <b>File</b>, then <b>Open Folder</b>. Pick your folder called <b>My VS Code Homework</b>. No folder yet? Make one in Documents first.</li><li>Click <b>New File</b> and name it <code>'+l.file+'</code>.</li><li>Type the code yourself in VS Code.</li><li>Press <b>Ctrl + S</b> to save.</li><li>To see your page, open the My VS Code Homework folder on your laptop and double-click <code>'+l.file+'</code>.</li><li>Send 2 pictures on WhatsApp: your code in VS Code, and your page in the browser.</li></ol></div>')}}
 const $=id=>document.getElementById(id);let mute=false,ac;
 function tone(fs){if(mute)return;try{ac=ac||new AudioContext();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
 function party(){for(let i=0;i<30;i++){const b=document.createElement("span");b.className="bit";b.textContent=["💖","✨","🌸","🎀","💎"][i%5];b.style.left=Math.random()*95+"vw";b.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(b);setTimeout(()=>b.remove(),2800)}}
@@ -128,7 +161,7 @@ tone(bad?[220,180]:[523,659,784]);if(/gem/.test(t))party();
 const c=app.querySelector(".card");c.style.animation="none";c.classList.remove("shake");if(bad){void c.offsetWidth;c.style.animation="";c.classList.add("shake")}
 }).observe($("app"),{subtree:true,childList:true,characterData:true});
 new MutationObserver(()=>{const ed=$("ed");if(!ed||$("keys"))return;const k=document.createElement("div");k.id="keys";
-["html","head","body","title","h1","h2","p","strong","em","br","hr"].forEach(t=>{const b=document.createElement("button");b.textContent="<"+t+">";b.onclick=()=>{const o=t=="a"?'<a href="https://">':t=="img"?'<img src="flower.png" alt="">':"<"+t+">",c=t=="br"||t=="hr"?"":"</"+t+">",a=ed.selectionStart,z=ed.selectionEnd;ed.setRangeText(o+ed.value.slice(a,z)+c,a,z,"end");if(c&&a==z)ed.selectionStart=ed.selectionEnd=ed.selectionEnd-c.length;ed.focus();ed.oninput()};k.appendChild(b)});
+L[+ed.dataset.i].keys.forEach(t=>{const b=document.createElement("button");b.textContent="<"+t+">";b.onclick=()=>{const o=t=="a"?'<a href="https://">':t=="img"?'<img src="flower.png" alt="">':"<"+t+">",c=t=="br"||t=="hr"?"":"</"+t+">",a=ed.selectionStart,z=ed.selectionEnd;ed.setRangeText(o+ed.value.slice(a,z)+c,a,z,"end");if(c&&a==z)ed.selectionStart=ed.selectionEnd=ed.selectionEnd-c.length;ed.focus();ed.oninput()};k.appendChild(b)});
 ed.before(k)}).observe($("app"),{subtree:true,childList:true});
 document.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{document.documentElement.style.setProperty("--pink",d.style.getPropertyValue("--c"));tone([660,880])});
 $("snd").onclick=e=>{mute=!mute;e.target.textContent=mute?"🔇":"🔊"};
@@ -136,9 +169,9 @@ $("snd").onclick=e=>{mute=!mute;e.target.textContent=mute?"🔇":"🔊"};
 const M={file:"dream-house.html",build:"Give us a tour of your dream house! Tell us about the rooms.",list:["html, head and body in the right places","A title in the head, to name the browser tab","An h1 with the name of your house","2 or more rooms, each with an h2","One h3 for something special in a room","A p about each room","A bold word with strong and a slanted word with em","A new line with br and a line across with hr","A background colour for the page","A text colour for a heading"]};
 function mission(){let saved="";try{saved=localStorage.getItem("g2_mission")||""}catch(e){}
 const ticks=saved.padEnd(M.list.length,"0").split("");
-el('<div class="card"><h2>💻 Laptop Mission</h2><p>'+M.build+'</p><p>📁 Folder: <b>My Web Studio</b><br>📄 File: <code>'+M.file+'</code></p><h3>Tick each one when it is on your page</h3>'+
+el('<div class="card"><h2>💻 Laptop Mission</h2><p>'+M.build+'</p><p>💻 Do this in the <b>VS Code</b> app on your laptop, not in the game.<br>📁 Folder on your laptop: <b>My VS Code Homework</b><br>📄 File: <code>'+M.file+'</code></p><h3>Tick each one when it is on your page</h3>'+
 M.list.map((t,k)=>'<label style="display:flex;gap:.7rem;align-items:center;padding:.45rem 0"><input type="checkbox" style="width:1.5rem;height:1.5rem;flex:none" data-k="'+k+'"'+(ticks[k]=="1"?' checked':'')+'><span>'+t+'</span></label>').join('')+
-'<h3>What to do</h3><ol><li>Open VS Code on your laptop.</li><li>Click File, then Open Folder. Pick My Web Studio.</li><li>Click New File. Name it <code>'+M.file+'</code>.</li><li>Type your code yourself. No copying!</li><li>Press Ctrl + S to save.</li><li>Open the My Web Studio folder and double-click the file. It opens in your browser.</li><li>To change something, edit it, save it, then refresh the page.</li></ol><div class="line" style="word-break:normal"><b>📸 Send 2 pictures on WhatsApp</b><br>1. Your code in VS Code.<br>2. Your page in the browser.</div><button class="go" id="bk">Back to games</button></div>');
+'<h3>What to do</h3><ol><li>Open the <b>VS Code</b> app on your laptop.</li><li>In VS Code, click File, then Open Folder. Pick your folder called My VS Code Homework. No folder yet? Make one in Documents first.</li><li>Click New File. Name it <code>'+M.file+'</code>.</li><li>Type your code yourself. No copying!</li><li>Press Ctrl + S to save.</li><li>Open the My VS Code Homework folder and double-click the file. It opens in your browser.</li><li>To change something, edit it, save it, then refresh the page.</li></ol><div class="line" style="word-break:normal"><b>📸 Send 2 pictures on WhatsApp</b><br>1. Your code in VS Code.<br>2. Your page in the browser.</div><button class="go" id="bk">Back to games</button></div>');
 $("face").textContent="🐰";$("say").textContent="You did it! This last mission is on your laptop. I believe in you!";scrollTo(0,0);
 app.querySelectorAll("[data-k]").forEach(b=>b.onchange=()=>{ticks[b.dataset.k]=b.checked?"1":"0";try{localStorage.setItem("g2_mission",ticks.join(""))}catch(e){}
 if(ticks.includes("0"))tone([660]);else{$("face").textContent="🥳";$("say").textContent="All ticked! Now send your 2 pictures.";tone([523,659,784]);party()}});

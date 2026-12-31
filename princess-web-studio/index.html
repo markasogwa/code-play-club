@@ -80,11 +80,26 @@ const app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 function el(h){app.innerHTML=h}
+// Lists each piece of code with its meaning in plain words
+const parts=w=>w.map(([a,b])=>'<p style="margin:.6rem 0"><code style="background:var(--soft);border-radius:6px;padding:.15rem .4rem;font-weight:700">'+esc(a)+'</code><br>'+esc(b)+'</p>').join("");
+const remind=w=>'<details style="margin:.6rem 0"><summary style="cursor:pointer;font-weight:700;padding:.4rem 0">💡 Remind me what the code means</summary>'+parts(w)+'</details>';
+// One lesson per level: x is the example, w explains each piece
+const E=[
+{"x":"<h1>My Party</h1>\n<p>Come and dance!</p>","w":[["<h1>","Makes a big title. Think of the name on a book cover."],["<p>","Makes a paragraph. That is a normal sentence or two."],["< >","These pointy brackets go around every tag name."],["My Party","These are your own words. They show on the page. The tags do not show."]]},
+{"x":"<h1>My Cupcakes</h1>","w":[["<h1>","The opening tag. It is the bottom of the cupcake sandwich: the title starts here."],["My Cupcakes","The filling. These words go in the middle."],["</h1>","The closing tag. The / means stop: the title ends here."]]},
+{"x":"<h1>Glam Club</h1>\n<p>I love bows</p>","w":[["<h1> ... </h1>","A good pair. Both tags have the same name."],["The / sign","The closing tag must have it. <h1>Hi<h1> is a bug, because the / is missing."],["Same name","<h1>Hi</h2> is a bug, because h1 and h2 do not match."],["< and >","Every tag needs both. </p is a bug, because the > is missing."]]},
+{"x":"<ul>\n<li>Shoes</li>\n<li>Books</li>\n</ul>","w":[["<ul>","The list starts here. Think of it as a shopping bag."],["<li>Shoes</li>","One thing in the bag. Each thing gets its own li."],["</ul>","The list ends here. Close the bag!"]]},
+{"x":"<a href=\"https://google.com\">Go to Google</a>","w":[["<a>","Makes a link. Think of a door you can tap."],["href=\"https://google.com\"","The address behind the door. It goes inside the opening tag, in quote marks."],["Go to Google","The words people tap."],["</a>","The link ends here."]]},
+{"x":"<img src=\"flower.png\" alt=\"A pink flower\">","w":[["<img>","Puts a picture on the page. It has no closing tag."],["src=\"flower.png\"","The name of the picture file to show."],["alt=\"A pink flower\"","Words that describe the picture. They help people who cannot see it."]]}
+];
+function learn(i){const e=E[i];
+el('<div class="card"><h2>'+L[i].n+'</h2><p>'+esc(L[i].t)+'</p><p><b>You type this:</b></p><div class="line" style="white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere"><code>'+esc(e.x)+'</code></div><p><b>You get this:</b></p><iframe id="ex" sandbox="" title="Example page" style="height:9rem"></iframe><p><b>What each part means:</b></p>'+parts(e.w)+'<button class="go" id="ok">I get it. Let’s play! 🎮</button></div>');
+$("ex").srcdoc=e.x.replace(/flower\.png/g,flower);$("face").textContent="🐰";$("say").textContent="Read this with me first. Take your time!";scrollTo(0,0);$("ok").onclick=()=>play(i)}
 function gems(){document.getElementById("gems").textContent="💎".repeat(done)+"🤍".repeat(L.length-done)}
 function home(){gems();
 el('<div class="card">'+(done==L.length?'<div class="pop">👑✨</div><p>You are a Web Princess! Show your teacher your dream page.</p><button class="go" id="mis">💻 Laptop Mission</button>':'<p>Hi'+(name?' '+esc(name):'')+'! Win all six gems to earn your crown.</p>')+
 L.map((l,i)=>'<button class="go" data-i="'+i+'"'+(i>done?' disabled':'')+'>'+(i<done?'💎 ':i>done?'🔒 ':'✨ ')+l.n+'</button>').join('')+'</div>');
-app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>play(+b.dataset.i));
+app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i));
 if($("mis"))$("mis").onclick=mission}
 function play(i){const l=L[i];let step=0;
 function next(){const set=l.q||l.o;if(step>=set.length)return task(i);
@@ -97,7 +112,7 @@ if(!l.q){b.disabled=true;built+=v;document.getElementById("line").textContent=bu
 msg.textContent="Sparkling! ✨";c.querySelectorAll("button").forEach(x=>x.disabled=true);step++;setTimeout(()=>{if(c.isConnected)next()},900)}})}
 next()}
 function task(i){const l=L[i];let saved=l.start;try{saved=localStorage.getItem("code"+i)||l.start}catch(e){}
-el('<div class="card"><h2>Your turn 💻</h2><p>'+esc(l.task)+'</p>'+(i==0&&!name?'':'')+'<textarea id="ed" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your code"></textarea><p>Your page:</p><iframe id="pv" sandbox="" title="Preview"></iframe><p id="msg" role="status"></p><button class="go" id="chk">Check my work</button><button class="go" id="bk">Back to games</button></div>');
+el('<div class="card"><h2>Practise here ✏️</h2><p>'+esc(l.task)+'</p>'+remind(E[i].w)+'<textarea id="ed" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your code"></textarea><p>Your page:</p><iframe id="pv" sandbox="" title="Preview"></iframe><p id="msg" role="status"></p><button class="go" id="chk">Check my work</button><button class="go" id="bk">Back to games</button></div>');
 const ed=document.getElementById("ed"),pv=document.getElementById("pv"),msg=document.getElementById("msg");
 const clean=()=>ed.value.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
 const show=()=>{pv.srcdoc=clean().replace(/(["'])flower\.png\1/g,'"'+flower+'"');try{localStorage.setItem("code"+i,ed.value)}catch(e){}};
@@ -130,9 +145,9 @@ $("snd").onclick=e=>{mute=!mute;e.target.textContent=mute?"🔇":"🔊"};
 const M={file:"my-world.html",build:"Make a page all about your world and your favourite things!",list:["A big title, using h1","2 sentences about you, each in its own p","A list of 3 or more favourite things, using ul and li","A link to a website you like, using a and href","A picture, using img and src","Words that describe the picture, using alt","Every tag that needs a partner has its closing tag"]};
 function mission(){let saved="";try{saved=localStorage.getItem("g1_mission")||""}catch(e){}
 const ticks=saved.padEnd(M.list.length,"0").split("");
-el('<div class="card"><h2>💻 Laptop Mission</h2><p>'+M.build+'</p><p>📁 Folder: <b>My Web Studio</b><br>📄 File: <code>'+M.file+'</code></p><div class="line" style="word-break:normal"><b>🌸 You need a picture</b><br>Save this flower, then move flower.png from Downloads into My Web Studio. On a phone? Save it, then send it to your laptop.<br><button id="fl">Save my flower picture</button></div><h3>Tick each one when it is on your page</h3>'+
+el('<div class="card"><h2>💻 Laptop Mission</h2><p>'+M.build+'</p><p>💻 Do this in the <b>VS Code</b> app on your laptop, not in the game.<br>📁 Folder on your laptop: <b>My VS Code Homework</b><br>📄 File: <code>'+M.file+'</code></p><div class="line" style="word-break:normal"><b>🌸 You need a picture</b><br>Save this flower, then move flower.png from Downloads into My VS Code Homework. On a phone? Save it, then send it to your laptop.<br><button id="fl">Save my flower picture</button></div><h3>Tick each one when it is on your page</h3>'+
 M.list.map((t,k)=>'<label style="display:flex;gap:.7rem;align-items:center;padding:.45rem 0"><input type="checkbox" style="width:1.5rem;height:1.5rem;flex:none" data-k="'+k+'"'+(ticks[k]=="1"?' checked':'')+'><span>'+t+'</span></label>').join('')+
-'<h3>What to do</h3><ol><li>Open VS Code on your laptop.</li><li>Click File, then Open Folder. Pick My Web Studio.</li><li>Click New File. Name it <code>'+M.file+'</code>.</li><li>Type your code yourself. No copying!</li><li>Press Ctrl + S to save.</li><li>Open the My Web Studio folder and double-click the file. It opens in your browser.</li><li>To change something, edit it, save it, then refresh the page.</li></ol><div class="line" style="word-break:normal"><b>📸 Send 2 pictures on WhatsApp</b><br>1. Your code in VS Code.<br>2. Your page in the browser.</div><button class="go" id="bk">Back to games</button></div>');
+'<h3>What to do</h3><ol><li>Open the <b>VS Code</b> app on your laptop.</li><li>In VS Code, click File, then Open Folder. Pick your folder called My VS Code Homework. No folder yet? Make one in Documents first.</li><li>Click New File. Name it <code>'+M.file+'</code>.</li><li>Type your code yourself. No copying!</li><li>Press Ctrl + S to save.</li><li>Open the My VS Code Homework folder and double-click the file. It opens in your browser.</li><li>To change something, edit it, save it, then refresh the page.</li></ol><div class="line" style="word-break:normal"><b>📸 Send 2 pictures on WhatsApp</b><br>1. Your code in VS Code.<br>2. Your page in the browser.</div><button class="go" id="bk">Back to games</button></div>');
 $("face").textContent="🐰";$("say").textContent="You did it! This last mission is on your laptop. I believe in you!";scrollTo(0,0);
 app.querySelectorAll("[data-k]").forEach(b=>b.onchange=()=>{ticks[b.dataset.k]=b.checked?"1":"0";try{localStorage.setItem("g1_mission",ticks.join(""))}catch(e){}
 if(ticks.includes("0"))tone([660]);else{$("face").textContent="🥳";$("say").textContent="All ticked! Now send your 2 pictures.";tone([523,659,784]);party()}});
