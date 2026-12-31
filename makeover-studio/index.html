@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Makeover Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap');
+:root{box-sizing:border-box;color-scheme:light;--bg:#ffe3f1;--card:#fff;--ink:#4a1942;--pink:#d6247a;--soft:#f3d9ff;--ok:#c9f7df;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#2a0e27;--card:#41183c;--ink:#ffe8f6;--pink:#ff7ab8;--soft:#5b2a66;--ok:#1f5c45}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(var(--soft) 3px,transparent 4px) 0 0/34px 34px;color:var(--ink);font:500 17px/1.5 Quicksand,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font:2.1rem Pacifico,cursive;color:var(--pink);text-align:center;margin:.3rem 0}
+h2{margin:.2rem 0 .6rem}
+.card{background:var(--card);border-radius:24px 24px 8px 24px;padding:1rem;margin:1rem 0;border:3px dashed var(--pink);animation:in .35s}
+button{font:700 1rem Quicksand,sans-serif;color:var(--ink);background:var(--soft);border:2px solid var(--pink);border-radius:999px;padding:.6rem 1rem;margin:.25rem;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:active{transform:scale(1.04)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ink)}
+.go{display:block;width:100%;margin:.6rem 0 0;text-align:left;padding:.85rem 1.2rem;transition:transform .15s}
+.go:not(:disabled):hover{transform:scale(1.02)}
+[hidden]{display:none!important}
+mark{background:var(--pink);color:var(--card);border-radius:6px;padding:0 .25rem}
+.part{margin:.6rem 0}
+.part code{background:var(--soft);border-radius:6px;padding:.15rem .4rem;font-weight:700}
+details{margin:.6rem 0}
+summary{cursor:pointer;font-weight:700;padding:.4rem 0}
+ol,ul{padding-left:1.4rem}
+#steps{list-style:none;padding:0}
+#steps li{padding:.4rem .6rem;margin:.3rem 0;border-radius:10px;background:var(--soft)}
+#steps li.ticked{background:var(--ok)}
+code,pre,textarea{font:16px/1.5 monospace}
+pre,.line{margin:.4rem 0;background:var(--soft);border-radius:12px;padding:.6rem;white-space:pre-wrap;overflow-wrap:anywhere;min-height:2.6rem}
+.hw{white-space:normal}
+textarea{width:100%;min-height:11rem;border-radius:12px;padding:.6rem;background:var(--bg);color:var(--ink);border:2px solid var(--pink)}
+iframe{width:100%;height:14rem;background:#fff;border:2px solid var(--pink);border-radius:12px}
+.demo{display:block;color-scheme:light;background:#fff;color:#222;font:16px/1.5 sans-serif;border:2px solid var(--pink);border-radius:12px;padding:.7rem;min-height:3.4rem;overflow:auto}
+#msg{font-weight:700;min-height:1.5em;text-align:center}
+#top{display:flex;justify-content:space-between;align-items:center}
+.dot{width:2.2rem;height:2.2rem;padding:0;background:var(--c)}
+#buddy{display:flex;gap:.6rem;align-items:center}
+#face{font-size:3rem}
+#say{background:var(--card);border-radius:18px;padding:.5rem .9rem;font-weight:700}
+#gems{text-align:center;overflow-wrap:anywhere}
+#keys button{font-family:monospace;padding:.5rem .8rem}
+.grid{display:grid;gap:.4rem;margin:.6rem 0}
+.grid button{margin:0;border-radius:14px;padding:.7rem .3rem;min-width:0;min-height:3.4rem;overflow-wrap:anywhere}
+.done{background:var(--ok)!important;opacity:1!important}
+.on{outline:4px solid var(--pink)}
+.codeline{display:block;width:100%;margin:.3rem 0;text-align:left;border-radius:10px;font:16px/1.4 monospace;white-space:pre-wrap}
+.tick{display:flex;gap:.7rem;align-items:center;padding:.45rem 0;cursor:pointer}
+.tick input{width:1.5rem;height:1.5rem;flex:none;accent-color:var(--pink)}
+.type{width:100%;font:1.1rem Quicksand,sans-serif;padding:.7rem;border:2px solid var(--pink);border-radius:12px;background:var(--bg);color:var(--ink)}
+.pop{font-size:3rem;text-align:center;animation:p .5s}
+.shake{animation:sh .4s}
+.bit{position:fixed;top:-2rem;font-size:1.6rem;pointer-events:none;animation:fall 2s ease-in forwards}
+@keyframes p{from{transform:scale(.2)}}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.card,.shake,.pop{animation:none}.bit{display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Makeover Studio 💄</h1>
+<div id="top"><a href="../" style="color:var(--ink)">All games</a><span><button class="dot" style="--c:#d6247a" aria-label="Pink"></button><button class="dot" style="--c:#8b46d6" aria-label="Purple"></button><button class="dot" style="--c:#0d8f8a" aria-label="Mint"></button><button id="snd" aria-label="Sound on or off">🔊</button></span></div>
+<div id="buddy"><div id="face" aria-hidden="true">🐰</div><div id="say"></div></div>
+<div id="gems"></div>
+<div id="app"></div>
+</main>
+<script>
+/* ---------- little helpers ---------- */
+const $=id=>document.getElementById(id),app=$("app");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+// Makes a button inside box
+function btn(box,text,fn,cls){const b=document.createElement("button");b.textContent=text;if(cls)b.className=cls;b.onclick=()=>fn(b);box.appendChild(b);return b}
+// Shows real HTML without our own page styles changing it
+function demo(host,html){(host.shadowRoot||host.attachShadow({mode:"open"})).innerHTML=html}
+
+/* ---------- mini games: each one calls G.oops, G.yes and G.win ---------- */
+// Tap the pieces in order and watch the page change
+const stack=(pieces,page,hints)=>(box,G)=>{
+  box.innerHTML='<pre id="line"></pre><div class="demo" id="show"></div><div id="c"></div>';
+  let at=0,built="";demo($("show"),page);
+  mix(pieces.map((v,k)=>[v,k])).forEach(([v,k])=>btn($("c"),v,b=>{
+    if(k!==at)return G.oops([hints[at]]);
+    b.disabled=true;built+=v+"\n";at++;$("line").textContent=built;demo($("show"),page+built);
+    at<pieces.length?G.yes("Yes! What comes next?"):G.win()}))};
+// Tap everything the rule will change
+const wand=(box,G)=>{
+  const things=[["h1","Glam Salon"],["p","We open at 9."],["p","Come and relax."],["h2","Prices"],["p","See you soon!"]];
+  const rounds=[["p","purple"],["h1","deeppink"]];let at=0;
+  const show=()=>{const [tag,col]=rounds[at];let left=things.filter(t=>t[0]===tag).length;
+    box.innerHTML='<p>The magic rule is:</p><pre>'+tag+' { color: '+col+'; }</pre><p><b>Tap everything it will change.</b></p><div id="c"></div>';
+    things.forEach(([t,w])=>btn($("c"),"<"+t+"> "+w,b=>{
+      if(t!==tag)return G.oops(["Look at the first word of the rule. Which tag is it for?","This rule is only for "+tag+" tags."]);
+      b.disabled=true;b.style.color=col;b.style.background="#fff";b.style.opacity=1;
+      if(--left)return G.yes("Zap! 🪄 Any more?");
+      if(++at<rounds.length){G.yes("All changed! New rule.");show()}else G.win()},"codeline"))};show()};
+// A customer orders a look: pick one from each group
+const orders=(groups,asks,look)=>(box,G)=>{let at=0,pick=[];
+  box.innerHTML='<p>🛎️ <b id="ask"></b></p><div class="demo" id="show"></div><div id="c"></div>';
+  const draw=()=>demo($("show"),look(pick)),ask=()=>$("ask").textContent="“"+asks[at][0]+"”";
+  groups.forEach(([name,opts],g)=>{const row=document.createElement("div");row.innerHTML="<b>"+name+"</b><br>";$("c").appendChild(row);
+    opts.forEach(o=>btn(row,o,b=>{pick[g]=o;row.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()}))});
+  btn($("c"),"✨ Show the customer",()=>{const bad=groups.findIndex((_,g)=>pick[g]!==asks[at][1][g]);
+    if(bad>=0)return G.oops(["Not quite. Check this part: "+groups[bad][0]+".","Read the order again. What does it say about: "+groups[bad][0]+"?"]);
+    if(++at<asks.length){G.yes("They love it! Next customer.");ask()}else G.win()},"go");ask();draw()};
+// Slide the size
+const slider=(box,G)=>{let at=0;
+  const asks=[["The whole street must see it! Make it bigger than 50px.",n=>n>50,"Slide to the right. The number must be more than 50."],["Now tiny writing. Make it smaller than 16px.",n=>n<16,"Slide to the left. The number must be less than 16."],["Just right! Make it exactly 30px.",n=>n===30,"Watch the number. Stop when it says 30px."]];
+  box.innerHTML='<p><b id="ask"></b></p><pre id="line"></pre><div class="demo" id="show" style="height:7rem"></div><input type="range" id="sl" min="10" max="70" step="2" value="24" aria-label="Font size" style="width:100%;height:3rem;accent-color:var(--pink)"><div id="c"></div>';
+  const draw=()=>{$("line").textContent="h1 { font-size: "+$("sl").value+"px; }";demo($("show"),'<div style="font-size:'+$("sl").value+'px;line-height:1.1">Salon</div>')};
+  const ask=()=>$("ask").textContent=asks[at][0];$("sl").oninput=draw;draw();ask();
+  btn($("c"),"Done",()=>{if(!asks[at][1](+$("sl").value))return G.oops([asks[at][2]]);if(++at<3){G.yes("Perfect size! Next one.");ask()}else G.win()})};
+// Move the singer to the light
+const stage=(box,G)=>{const asks=["right","center","left","center"];let at=0,now="left";
+  box.innerHTML='<p><b>Move the bunny into the light!</b></p><div style="display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:2rem" id="lights"></div><div class="demo" id="show"></div><div id="c"></div>';
+  const draw=()=>{$("lights").innerHTML=["left","center","right"].map(s=>'<span>'+(s===asks[at]?"🔦":"&nbsp;")+'</span>').join("");$("lights").setAttribute("aria-label","The light is on: "+asks[at]);demo($("show"),'<div style="font-size:2.2rem;text-align:'+now+'">🐰🎤</div>')};draw();
+  ["left","center","right"].forEach(s=>btn($("c"),"text-align: "+s+";",()=>{now=s;draw();
+    if(s!==asks[at])return G.oops(["Where is the light? Look above the stage.","The light is on the "+asks[at]+"."]);
+    if(++at<asks.length){G.yes("Bravo! 👏 The light moved.");draw()}else G.win()}))};
+// Put things that belong together in one box
+const wrap=(box,G)=>{let left=3;
+  box.innerHTML='<p><b>Pack today\'s special offer into one box. Tap the 3 things that belong to the offer.</b></p><div id="c"></div><div class="line" id="gift" style="border:3px dashed var(--pink)">🎁 The box: </div>';
+  [["👑 Shop name",0],["🏷️ Offer of the day",1],["💅 Nails: half price",1],["💇 Hair: half price",1],["👋 Goodbye message",0]].forEach(([t,v])=>btn($("c"),t,b=>{
+    if(!v)return G.oops(["Is that part of the special offer?","Look for the offer title and the 2 half price things."]);
+    b.disabled=true;$("gift").append(document.createElement("br"),t);
+    if(--left)return G.yes("In the box!");
+    G.yes("All packed! One last question.");$("c").innerHTML="<p><b>Which code is the box?</b></p>";
+    ["<div> ... </div>","<p> ... </p>","<hr>"].forEach((o,k)=>btn($("c"),o,()=>k?G.oops(["p is one sentence and hr is a line.","The box is the new tag you just learned. It starts with d."]):G.win()))}))};
+// Pump the cushion
+const pump=(box,G)=>{const asks=[["Comfy cushion: 20px please!",20],["Extra fluffy: 40px!",40],["Flat as paper: 0px.",0]];let at=0,n=0;
+  box.innerHTML='<p><b id="ask"></b></p><pre id="line"></pre><div class="demo" id="show"></div><div id="c"></div>';
+  const draw=()=>{$("line").textContent="div { padding: "+n+"px; }";demo($("show"),'<div style="display:inline-block;background:#ffc2e2;border:4px solid #d6247a;padding:'+n+'px">🐱 zzz</div>')},ask=()=>$("ask").textContent=asks[at][0];ask();draw();
+  btn($("c"),"🎈 Fluff +10",()=>{if(n>=50){n=0;draw();return G.oops(["Pop! 💥 Too much fluff. Start again."])}n+=10;draw()});
+  btn($("c"),"🤏 Squeeze -10",()=>{n=Math.max(0,n-10);draw()});
+  btn($("c"),"Done",()=>{if(n!==asks[at][1])return G.oops(["Check the number in the code.",n<asks[at][1]?"It needs more fluff.":"It needs a squeeze."]);
+    if(++at<asks.length){G.yes("Purrfect! 🐱 Next cushion.");ask()}else G.win()})};
+// Match each shape to its code
+const shapes=(box,G)=>{let pick=null,left=3;const set=["0px","15px","40px"],names=["Square box","Soft box","Round ball"];
+  box.innerHTML='<p><b>Tap a shape, then tap the code that made it.</b></p><div class="grid" id="a" style="grid-template-columns:repeat(3,1fr);justify-items:center"></div><div id="c"></div>';
+  mix([0,1,2]).forEach(k=>{const b=btn($("a"),"",b=>{if(pick)pick.b.classList.remove("on");pick={k,b};b.classList.add("on")});b.setAttribute("aria-label",names[k]);b.style.cssText="width:80px;height:80px;background:#ff8cc6;border-radius:"+set[k]});
+  mix([0,1,2]).forEach(k=>btn($("c"),"border-radius: "+set[k]+";",b=>{
+    if(!pick)return G.oops(["Tap a shape first."]);
+    if(pick.k!==k)return G.oops(["Look at the corners. Are they sharp or round?","A bigger number makes rounder corners. 0px is sharp."]);
+    [pick.b,b].forEach(x=>{x.disabled=true;x.classList.remove("on");x.classList.add("done")});pick=null;--left?G.yes("A match!"):G.win()}))};
+// Let only the VIPs in
+const guests=(box,G)=>{let left=2;
+  box.innerHTML='<p>The rule is <code>.vip { color: gold; }</code></p><p><b>Tap the 2 guests who get the VIP look.</b></p><div id="c"></div>';
+  mix([['<p class="vip">Bunny</p>',1],['<p class="vip">Kitty</p>',1],['<p>Puppy</p>',0],['<p>vip</p>',0],['<p class="guest">Birdie</p>',0]]).forEach(([t,v])=>btn($("c"),t,b=>{
+    if(!v)return G.oops(["Check the pass! It must be inside the opening tag.","Look for class=\"vip\" inside the opening tag."]);
+    b.disabled=true;b.classList.add("done");if(--left)return G.yes("Welcome, VIP! 🎟️ One more.");
+    G.yes("Both VIPs are in! Last question.");$("c").innerHTML="<p><b>Which rule is only for VIPs?</b></p>";
+    [".vip { }","vip { }","p { }"].forEach((o,k)=>btn($("c"),o,()=>k?G.oops(["A class rule starts with a tiny sign.","Look for the dot at the front."]):G.win()))},"codeline"))};
+// Tap the line with the bug
+const detective=(box,G)=>{
+  const set=[[["h1 {","  color purple;","  font-size: 40px;","}"],1,["Every look needs a sign in the middle.","One line has no : between the look and its value."]],
+    [["<h1> {","  text-align: center;","}"],0,["Inside style, tag names look different.","In a rule we write the name only, with no < and >."]],
+    [["div {","  padding: 20px;","  border-radius: 15;","}"],2,["Check the numbers.","Sizes need px after the number."]]];
+  let at=0;const show=()=>{box.innerHTML='<p><b>🔍 Case '+(at+1)+' of 3. Tap the line with the bug.</b></p><div id="c"></div>';
+    set[at][0].forEach((t,k)=>btn($("c"),t,()=>{if(k!==set[at][1])return G.oops(set[at][2]);
+      if(++at<set.length){G.yes("Bug caught! 🐞");show()}else G.win()},"codeline"))};show()};
+
+/* ---------- reading her code ---------- */
+const full=e=>!!e&&e.textContent.trim()!=="";
+const TAGS=["style","html","head","body","title","h1","h2","h3","div","p","strong","em","ul","li","a","table","tr","th","td"];
+// Turns what she typed into d (the page) and rules (the looks)
+function read(s){const d=new DOMParser().parseFromString(s,"text/html");
+  const css=[...d.querySelectorAll("style")].map(x=>x.textContent).join("\n").replace(/\/\*[\s\S]*?\*\//g,"");
+  const rules=[...css.matchAll(/([^{}]*)\{([^{}]*)\}/g)].map(m=>({sel:m[1].trim().toLowerCase().split(/\s*,\s*/),looks:m[2].split(";").map(x=>x.trim()).filter(Boolean)}));
+  const page={s,d,css,rules};
+  page.rule=q=>rules.some(r=>r.sel.includes(q));
+  // The value of a look, such as val("h1","color"). Empty if it is missing or misspelled
+  page.val=(q,...props)=>{let v="";rules.filter(r=>r.sel.includes(q)).forEach(r=>r.looks.forEach(l=>{const [p,...rest]=l.split(":"),x=rest.join(":").trim();if(props.includes(p.trim().toLowerCase())&&x&&CSS.supports(p.trim(),x))v=x}));return v};
+  return page}
+const px=v=>/^[\d.]+px$/.test(v)?parseFloat(v):0;
+// Finds typing slips. Gives back a small hint and a clearer one
+function slip(p){const n=(t,r)=>(t.match(new RegExp(r,"gi"))||[]).length,ups=(t,x)=>n(t,"<"+x+"(\\s[^<>]*)?>"),downs=(t,x)=>n(t,"</"+x+"\\s*>");
+  if(ups(p.s,"style")!==downs(p.s,"style"))return["Check your style tags.","style needs an opening tag and a closing tag with a /."];
+  if(/<\/?[a-z]/i.test(p.css))return["Something in your style does not belong there.","Inside style, write the tag name only, like h1. No < or >."];
+  const html=p.s.replace(/<style[\s\S]*?<\/style\s*>/gi,""),odd=TAGS.find(t=>ups(html,t)!==downs(html,t));
+  if(odd)return["A tag has lost its partner. Look for a missing closing tag, / or >.","Look at your "+odd+" tags. I can see "+ups(html,odd)+" opening and "+downs(html,odd)+" closing."];
+  const a=n(p.css,"\\{"),b=n(p.css,"\\}");
+  if(a!==b)return["Every rule opens with { and closes with }.","I can see "+a+" of { and "+b+" of }. They should match."];
+  for(const r of p.rules)for(const l of r.looks){const at=l.split(":"),look=at[0].trim(),v=at.slice(1).join(":").trim();
+    if(at.length<2)return["One look is missing its : sign.","Look at this line: "+l+". Put : after the name of the look."];
+    if(at.length>2)return["Two looks are stuck together!","Put ; at the end of each line. Look near: "+look+"."];
+    if(/colour/i.test(look))return["Check how you spell color.","Code spells it color, with no u."];
+    if(!CSS.supports(look,"inherit"))return["One look has a spelling mistake.","I do not know the look “"+look+"”. Check each letter."];
+    if(!v)return["One look has no value yet.","Write something after "+look+":"];
+    if(!CSS.supports(look,v)){
+      if(/\d\s+px/.test(v))return["There is a space in the wrong place.","Write the number and px together, like 20px."];
+      if(/(^|\s)\d+(\s|$)/.test(v))return["A number is missing something.","Put px right after the number, like 20px."];
+      if(/centre/i.test(v))return["Check how you spell center.","Code spells it center, with er at the end."];
+      return["I do not understand one of your values.","Look at this line: "+l+". Check the spelling."]}}
+  return null}
+
+/* ---------- the levels ----------
+   say: the bunny's story   code: the example   swap: try-it buttons   parts: what each piece means
+   steps: [what to do, how we know it is done, small hint, clearer hint] */
+const page=(css,body)=>"<html>\n<head>\n<style>\n"+css+"\n</style>\n</head>\n<body>\n"+body+"\n</body>\n</html>";
+const S=(css,body)=>"<style>\n"+css+"\n</style>\n\n"+body;
+const L=[
+{n:"The Makeup Bag 💄",say:"Welcome to my makeover salon! Plain pages come here to get pretty. We keep all the makeup in one bag. That bag is the style tag.",
+ code:S("h1 {\n  color: purple;\n}","<h1>My Salon</h1>"),swap:["purple",["purple","hotpink","teal"]],
+ parts:[["<style>","The makeup bag. All your looks go inside it. The bag lives in the head."],["h1","Who gets the makeover? Write the tag name with no < and >."],["{ }","The curly brackets hold the looks. Open before, close after."],["color: purple;","The look. First what to change, then : then the new colour, then ; to finish."]],
+ how:"Pack the makeup bag in order!",
+ play:stack(["<style>","h1 {","color: purple;","}","</style>"],"<h1>My Salon</h1>",["Open the makeup bag first.","Who gets the makeover? Pick the tag name.","Now choose the look: a colour.","The rule is done. Close the curly bracket.","Close the makeup bag."]),
+ task:"This page is so plain! Give its h1 a colour.",start:"<html>\n<head>\n\n</head>\n<body>\n<h1>My Salon</h1>\n</body>\n</html>",keys:["<style>","{ }","color","h1"],
+ steps:[["On the empty line in the head, add a style tag.",p=>p.d.querySelector("style"),"The makeup bag is missing.","Tap the empty line under <head>. Then tap the <style> button."],
+  ["Inside style, write h1 and then { }.",p=>p.rule("h1"),"Who gets the makeover?","Between the style tags, type h1. Then tap the { } button."],
+  ["Between { and }, write color: a colour and ;",p=>p.val("h1","color"),"The h1 has no colour yet.","Tap between { and }. Type color: then a colour name, then ;"]],
+ file:"makeover.html",hw:"A page with an h1 about your favourite animal. Use the style tag to colour the h1."},
+{n:"One Rule, Many Twins 👯‍♀️",say:"Here is the best part. One rule changes every tag with that name! Write a rule for p, and all your paragraphs match like twins.",
+ warm:["Which tag is the makeup bag that holds the looks?",["<style>","<title>","<strong>"],["title names the tab. strong makes words bold.","It means how something looks."]],
+ code:S("p {\n  color: teal;\n}","<h1>Hello</h1>\n<p>We open at 9.</p>\n<p>Come and relax.</p>\n<p>See you soon!</p>"),swap:["teal",["teal","crimson","purple"]],
+ parts:[["p { }","This rule is for every p on the page."],["color: teal;","All 3 paragraphs turn teal, from just one line."],["<h1>","It stays black, because the rule is not for h1."]],
+ how:"You have a magic wand! Which things will the rule change?",play:wand,
+ task:"Write 3 paragraphs about yourself. Then colour them all with one rule.",start:page("","<h1>All About Me</h1>\n<p>I love music.</p>"),keys:["{ }","color","p","<p>"],
+ steps:[["In the body, add 2 more p sentences. That makes 3.",p=>[...p.d.querySelectorAll("p")].filter(full).length>2,"I need 3 paragraphs with words in them.","Under the first p, add another p. Then add one more."],
+  ["Inside style, write p and then { }.",p=>p.rule("p"),"Your paragraphs need a rule.","On the empty line in style, type p. Then tap { }."],
+  ["Between { and }, add a color.",p=>p.val("p","color"),"The paragraphs have no colour yet.","Between { and }, write color: then a colour name, then ;"]],
+ file:"twins.html",hw:"A page with an h1 and 4 paragraphs about your best friend or pet. Colour all the paragraphs with one rule."},
+{n:"Paint the Room 🎨",say:"Let's paint the whole room! The body is the room visitors see, remember? One rule can hold 2 looks. Each look gets its own line.",
+ warm:["Which part of the page do visitors see?",["<body>","<head>","<title>"],["The head is the secret room.","Your words live in this room."]],
+ code:S("body {\n  background-color: pink;\n  color: purple;\n}","<h1>My Salon</h1>\n<p>Come in!</p>"),swap:["pink",["pink","lightyellow","lightblue"]],
+ parts:[["body { }","This rule is for the whole page."],["background-color: pink;","Paints the wall behind the words."],["color: purple;","Paints the words."],[";","Ends each look. Without it, the 2 looks get stuck together!"]],
+ how:"Paint the room each customer asks for.",
+ play:orders([["Wall colour",["background-color: pink;","background-color: lightblue;","background-color: black;"]],["Word colour",["color: purple;","color: navy;","color: white;"]]],
+  [["A pink room with purple words, please.",["background-color: pink;","color: purple;"]],["I want a black room with white words.",["background-color: black;","color: white;"]],["Light blue walls and navy words for me.",["background-color: lightblue;","color: navy;"]]],
+  k=>'<div style="padding:14px;'+(k[0]||"")+(k[1]||"")+'"><b>Welcome in!</b></div>'),
+ task:"Paint your own room. Choose a light wall and dark words, so people can read them.",start:page("","<h1>My Room</h1>\n<p>This is my happy place.</p>"),keys:["{ }","background-color","color","body"],
+ steps:[["Inside style, write body and then { }.",p=>p.rule("body"),"The room needs a rule.","On the empty line in style, type body. Then tap { }."],
+  ["Add a background-color for the wall.",p=>p.val("body","background-color","background"),"The wall is not painted yet.","Between { and }, write background-color: then a colour, then ;"],
+  ["On a new line, add a color for the words.",p=>p.val("body","color"),"The words need paint too.","Under the wall look, write color: then a dark colour, then ;"]],
+ file:"room.html",hw:"A page about your dream bedroom, with an h1 and 2 paragraphs. Paint the wall and the words."},
+{n:"Big and Small 🔎",say:"A shop sign must be big! font-size changes how big words are. We measure in px. A px is a tiny dot on your screen.",
+ warm:["What ends every look in a rule?",[";","?","!"],["It is a small sign at the end of the line.","It looks like a dot on top of a comma."]],
+ code:S("h1 {\n  font-size: 40px;\n}\np {\n  font-size: 16px;\n}","<h1>Salon</h1>\n<p>Open every day</p>"),swap:["40px",["20px","40px","70px"]],
+ parts:[["font-size","The look that changes how big the words are."],["40px","How big. A bigger number makes bigger words."],["px","Always goes right after the number, with no space."],["2 rules","h1 has its own rule and p has its own. Write one under the other."]],
+ how:"Slide the size until it is right.",play:slider,
+ task:"Make a big shop sign with small writing under it.",start:page("","<h1>Glam Salon</h1>\n<p>Open every day</p>"),keys:["{ }","font-size","px","h1","p"],
+ steps:[["Write a rule for h1 with a big font-size.",p=>px(p.val("h1","font-size")),"The sign needs a size.","Type h1, then { }. Inside, write font-size: a number with px, then ;"],
+  ["Under it, write a rule for p with a small font-size.",p=>px(p.val("p","font-size")),"Now the small writing needs a size.","After the } of your h1 rule, start a new line. Type p, then { }, and give it a font-size."],
+  ["Check that the h1 is bigger than the p.",p=>px(p.val("p","font-size"))&&px(p.val("h1","font-size"))>px(p.val("p","font-size")),"Which one is bigger now?","The h1 number must be bigger than the p number."]],
+ file:"sizes.html",hw:"A poster for a school event. Make the h1 very big, and the p smaller. Paint the background too."},
+{n:"Centre Stage 🎤",say:"Every star stands in the middle! text-align moves words to the left, the center or the right.",
+ warm:["Which one makes words bigger?",["font-size: 60px;","color: big;","<big size>"],["color is for paint.","We want to change the size of the writing."]],
+ code:S("h1 {\n  text-align: center;\n}","<h1>Star Show</h1>\n<p>Tonight at 7</p>"),swap:["center",["left","center","right"]],
+ parts:[["text-align","The look that moves words from side to side."],["center","The middle. Code spells it with er at the end."],["left","Where words normally start."],["right","The other side of the page."]],
+ how:"The light moves around the stage. Follow it!",play:stage,
+ task:"Put the show title in the middle, and the time on the right.",start:page("","<h1>Star Show</h1>\n<p>Tonight at 7</p>"),keys:["{ }","text-align","color","h1","p"],
+ steps:[["Write a rule for h1. Move it to the center.",p=>p.val("h1","text-align")==="center","The star is not in the middle yet.","In the h1 rule, write text-align: center;"],
+  ["Give the h1 a color too, on a new line.",p=>p.val("h1","color"),"A star needs some colour!","In the same h1 rule, add a color line under text-align."],
+  ["Write a rule for p. Move it to the right.",p=>p.val("p","text-align")==="right","The time should be on the right.","Make a p rule under the h1 rule. Use text-align again."]],
+ file:"stage.html",hw:"A concert page for your favourite singer. Put the h1 in the center, and give it a colour and a size."},
+{n:"The Gift Box 🎁",say:"Some things belong together. A div is a box. You put a few tags inside it, then give the whole box one look!",
+ warm:["Which one puts words in the middle?",["text-align: center;","text-align: left;","color: center;"],["We want to move words, not paint them.","Look for the word that means middle."]],
+ code:S("div {\n  background-color: pink;\n}","<h1>My Salon</h1>\n<div>\n<h2>Offer of the day</h2>\n<p>Nails: half price</p>\n</div>\n<p>Bye!</p>"),swap:["pink",["pink","lightyellow","lavender"]],
+ parts:[["<div>","The box opens. You cannot see it until you give it a look."],["<h2> and <p>","The things inside the box."],["</div>","The box closes."],["div { }","The rule for the box. The pink goes behind everything inside it."]],
+ how:"Help me pack a gift box!",play:wrap,
+ task:"Make a box for a special offer. Give the box a colour.",start:page("","<h1>My Salon</h1>\n\n<p>Bye!</p>"),keys:["<div>","<h2>","<p>","{ }","background-color","div"],
+ steps:[["Under the h1, add a div.",p=>p.d.querySelector("div"),"I cannot see the box yet.","Tap the empty line under the h1. Then tap the <div> button."],
+  ["Inside the div, add an h2 and a p with words.",p=>[...p.d.querySelectorAll("div")].some(x=>full(x.querySelector("h2"))&&full(x.querySelector("p"))),"The box needs 2 things inside.","Between <div> and </div>, add an h2 and a p. Write words in both."],
+  ["In style, write a rule for div with a background-color.",p=>p.val("div","background-color","background"),"The box has no colour yet.","In the style tag, type div, then { }. Inside, write background-color: a colour and ;"]],
+ file:"giftbox.html",hw:"A page with 2 boxes: one for things you like, one for things you do not like. Each box has an h2 and a p. Give the boxes a colour."},
+{n:"Ribbon Frames 🎀",say:"Let's tie a ribbon around our box! border draws a frame. It needs 3 things: how thick, what kind of line, and what colour.",
+ warm:["Which tag is a box for a few things together?",["<div>","<p>","<li>"],["p holds one paragraph. li is one thing in a list.","It starts with d."]],
+ code:S("div {\n  border: 4px solid hotpink;\n}","<div>\n<h2>Special offer</h2>\n<p>Today only!</p>\n</div>"),swap:["solid",["solid","dashed","dotted"]],
+ parts:[["border","The look that draws a frame all around."],["4px","How thick the ribbon is."],["solid","The kind of line. solid is one full line. dashed is little lines. dotted is dots."],["hotpink","The colour of the ribbon."],["Spaces","Put a space between the 3 things. One ; at the very end."]],
+ how:"Make the frame each customer orders.",
+ play:orders([["How thick",["2px","10px"]],["Kind of line",["solid","dashed","dotted"]],["Colour",["purple","deeppink","orange"]]],
+  [["A thick, solid, purple frame, please.",["10px","solid","purple"]],["I want thin orange dots.",["2px","dotted","orange"]],["Thick pink dashes for me!",["10px","dashed","deeppink"]]],
+  k=>'<div style="padding:12px;border:'+[k[0]||"1px",k[1]||"solid",k[2]||"#ccc"].join(" ")+'">Photo 📸</div>'),
+ task:"Tie a ribbon around this box.",start:page("","<div>\n<h2>My Best Photo</h2>\n<p>A happy day!</p>\n</div>"),keys:["{ }","border","px","solid","dashed","dotted","div"],
+ steps:[["In style, write a rule for div.",p=>p.rule("div"),"The box needs a rule.","On the empty line in style, type div. Then tap { }."],
+  ["Add a border with a size, a kind of line and a colour.",p=>{const v=p.val("div","border");return /[1-9]\d*px/.test(v)&&/solid|dashed|dotted|double/.test(v)&&v.split(/\s+/).length>2},"The ribbon needs 3 things.","Write border: then a size with px, then solid or dashed or dotted, then a colour. Put spaces between them."]],
+ file:"frames.html",hw:"A page with a box about your favourite film. Give the box a background colour and a border."},
+{n:"Cushions 🛋️",say:"Ouch! The words are squashed against the frame. padding is a soft cushion inside the box. It makes space around the words.",
+ warm:["Which border is written the right way?",["border: 4px solid pink;","border: pink","border 4px solid pink"],["A border needs 3 things, and a : sign.","Look for a size, a kind of line and a colour, with : and ;"]],
+ code:S("div {\n  border: 4px solid hotpink;\n  padding: 20px;\n}","<div>I feel so comfy!</div>"),swap:["20px",["0px","20px","50px"]],
+ parts:[["padding","The cushion. It makes space inside the box, all around the words."],["20px","How thick the cushion is. 0px means no cushion."],["border","The frame stays outside the cushion."]],
+ how:"Fluff up the cushions for my cat!",play:pump,
+ task:"This box is squashed! Give it a border and a comfy cushion.",start:page("","<div>\n<h2>Cosy Corner</h2>\n<p>Sit down and relax.</p>\n</div>"),keys:["{ }","border","padding","px","solid","div"],
+ steps:[["In style, write a rule for div with a border.",p=>/solid|dashed|dotted|double/.test(p.val("div","border")),"Start with the frame.","Type div, then { }. Inside, write a border with a size, a kind of line and a colour."],
+  ["On a new line, add padding.",p=>px(p.val("div","padding")),"The words are still squashed.","Under the border line, write padding: then a number with px, then ;"]],
+ file:"cushion.html",hw:"A thank-you card for someone you love. Put the words in a box with a border and padding."},
+{n:"Soft Corners 🫧",say:"Sharp corners? Let's make them soft like bubbles! border-radius makes the corners of a box round.",
+ warm:["Which one makes space inside a box?",["padding","border","color"],["border is the frame. color is paint.","It is the soft cushion."]],
+ code:S("div {\n  background-color: pink;\n  padding: 20px;\n  border-radius: 25px;\n}","<div>Bubble!</div>"),swap:["25px",["0px","10px","25px"]],
+ parts:[["border-radius","The look that makes corners round."],["25px","How round. 0px is sharp. A bigger number is rounder."],["background-color","Helps us see the shape of the box."]],
+ how:"Which code made which shape?",play:shapes,
+ task:"Turn this box into a soft, colourful bubble.",start:page("","<div>\n<h2>Bubble Bar</h2>\n<p>Pop in for a drink!</p>\n</div>"),keys:["{ }","background-color","padding","border-radius","px","div"],
+ steps:[["Write a rule for div with a background-color.",p=>p.val("div","background-color","background"),"The bubble needs a colour first.","Type div, then { }. Inside, write background-color: a colour and ;"],
+  ["Add padding, so the words have space.",p=>px(p.val("div","padding")),"The words need a cushion.","On a new line, write padding: a number with px, then ;"],
+  ["Add border-radius to make the corners round.",p=>px(p.val("div","border-radius")),"The corners are still sharp.","On a new line, write border-radius: a number with px, then ;"]],
+ file:"bubbles.html",hw:"A menu page with 2 bubbles: one for food and one for drinks. Use a list inside each bubble."},
+{n:"VIP Pass 🎟️",say:"What if only one paragraph should be special? Give it a VIP pass! The pass is called a class. Then write a rule just for that pass.",
+ warm:["Which one makes corners round?",["border-radius","padding","text-align"],["padding is the cushion. text-align moves words.","Look for the word border with something extra."]],
+ code:S("p {\n  color: gray;\n}\n.vip {\n  color: hotpink;\n}",'<p>Normal guest</p>\n<p class="vip">Special guest</p>\n<p>Normal guest</p>'),swap:["hotpink",["hotpink","purple","teal"]],
+ parts:[['class="vip"',"The pass. It goes inside the opening tag of the special one."],[".vip { }","The rule for everyone with the pass. It starts with a dot!"],["p { }","The rule for all the other paragraphs."],["vip","Just a name we picked. It must be the same in both places."]],
+ how:"You are at the door of the party. Check the passes!",play:guests,
+ task:"Three guests are here. Make just one of them a VIP.",start:page("","<h1>Party List</h1>\n<p>Bunny</p>\n<p>Kitty</p>\n<p>Puppy</p>"),keys:['class=""',".vip","{ }","color","font-size","px"],
+ steps:[['Pick one p. Put class="vip" inside its opening tag.',p=>{const v=p.d.querySelectorAll("p.vip").length;return v>0&&v<p.d.querySelectorAll("p").length},"Only one or two guests should have the pass.","Tap right after the p in one <p>, before the >. Then tap the class button and type vip."],
+  ["In style, write .vip and then { }.",p=>p.rule(".vip")||p.rule("p.vip"),"The pass needs a rule.","On the empty line in style, type a dot, then vip with no space. Then tap { }."],
+  ["Give your VIP a color.",p=>p.val(".vip","color")||p.val("p.vip","color"),"The VIP looks like everyone else!","Between { and }, write color: a colour and ;"]],
+ file:"vip.html",hw:"A list of 5 friends or animals, each in its own p. Give one of them class vip, with its own colour and size."},
+{n:"The Big Makeover 👑",say:"The biggest makeover of all! There is nothing new here. You know every look already. Do one small step at a time and watch the magic.",
+ warm:["How does a rule for a class start?",["With a dot .","With a <","With a ?"],["The < sign is for tags.","Think of .vip"]],
+ code:S("body {\n  background-color: lavender;\n}\ndiv {\n  border: 3px dashed purple;\n  padding: 15px;\n  border-radius: 20px;\n}",'<h1>Before and after</h1>\n<div>Look at me now!</div>'),swap:["lavender",["lavender","mistyrose","honeydew"]],
+ parts:[["Tag rules","body, h1 and div. They change every tag with that name."],["Class rules",".vip starts with a dot. It changes only the ones with the pass."],["Each look","Name, then : then the value, then ;"],["Go slowly","Finish one step, look at your page, then do the next."]],
+ how:"First, catch 3 bugs before they spoil the makeover!",play:detective,
+ task:"Give this plain page a full makeover!",start:page("",'<h1>Glow Magazine</h1>\n<div>\n<h2>Star Interview</h2>\n<p>What makes you happy?</p>\n<p class="vip">Dancing with my friends!</p>\n</div>'),keys:["{ }","background-color","color","font-size","text-align","border","padding","border-radius","px","solid","dashed",".vip"],
+ steps:[["Paint the page: a body rule with a background-color.",p=>p.val("body","background-color","background"),"Start with the wall.","Type body, then { }. Inside, add a background-color."],
+  ["Make the title a star: an h1 rule with a font-size.",p=>px(p.val("h1","font-size")),"The title needs a size.","Make an h1 rule under the body rule. Add font-size with px."],
+  ["In the same h1 rule, put the title in the center.",p=>p.val("h1","text-align")==="center","The title is not in the middle yet.","In the h1 rule, add text-align and send it to the center."],
+  ["Frame the box: a div rule with a border.",p=>/solid|dashed|dotted|double/.test(p.val("div","border")),"The box needs a ribbon.","Make a div rule. Add a border with a size, a kind of line and a colour."],
+  ["Add padding to the div rule.",p=>px(p.val("div","padding")),"The words are squashed!","In the div rule, add a padding line with px."],
+  ["Add border-radius to the div rule.",p=>px(p.val("div","border-radius")),"The corners are still sharp.","In the div rule, add a border-radius line with px."],
+  ["Make the VIP shine: a .vip rule with a color.",p=>p.val(".vip","color")||p.val("p.vip","color"),"The VIP needs a special colour.","Make a .vip rule. Do not forget the dot!"]],
+ file:"glowup.html",hw:"Look at one of your old homework pages. Type it again in a new file, and give it a full makeover with 5 different looks."}
+];
+
+/* ---------- the Laptop Mission ---------- */
+const M={file:"my-magazine.html",build:"Make the front page of your own magazine! It can be about music, football, fashion, animals or anything you love.",list:[
+"html, head and body, with a title in the head","A style tag in the head for all your looks","A background colour for the page","A big h1 in the center, with a colour","A div for your main story, with an h2 and a p","A border, padding and round corners on the div","A list of 3 things inside the magazine, using ul and li","A small table with 2 rows, like a top 2 chart","One special line with class vip, and its own colour"]};
+
+/* ---------- the game ---------- */
+let name=get("name")||"",done=Math.min(+get("g4_done")||0,L.length);
+function gems(){$("gems").textContent="💎".repeat(done)+"🤍".repeat(L.length-done)}
+function screen(html,words){hush();app.innerHTML=html;$("say").textContent=words;$("face").textContent="🐰";gems();scrollTo(0,0)}
+function react(text,bad){$("msg").textContent=text;$("face").textContent=bad?"🙈":"🥳";tone(bad?[220,180]:[523,659,784]);
+  const c=app.querySelector(".card");c.style.animation="none";c.classList.remove("shake");if(bad){void c.offsetWidth;c.style.animation="";c.classList.add("shake")}}
+// Reads the screen out loud, if the phone can
+const canTalk="speechSynthesis" in window;
+function hush(){if(canTalk)speechSynthesis.cancel()}
+function talker(box,words){if(!canTalk)return;btn(box,"🔈 Read to me",()=>{if(speechSynthesis.speaking)return hush();const u=new SpeechSynthesisUtterance(words.replace(/[<>{}]/g," "));u.rate=.9;speechSynthesis.speak(u)})}
+const partList=w=>w.map(([a,b])=>'<p class="part"><code>'+esc(a)+'</code><br>'+esc(b)+'</p>').join("");
+function home(){const all=done===L.length;
+  screen('<div class="card">'+(all?'<div class="pop">👑💄</div><button class="go" id="mis">💻 Laptop Mission</button>':done?'':'<p><b>How to play</b></p><ol><li>Read the lesson with me.</li><li>Play the mini game.</li><li>Type the code. Each step ticks itself when it is right.</li><li>Win a gem, then do the homework in VS Code.</li></ol><p>Stuck? Tap 🆘 any time. Mistakes are how we learn!</p>')+
+    L.map((l,i)=>'<button class="go" data-i="'+i+'"'+(i>done?' disabled':'')+'>'+(i<done?'💎 ':i>done?'🔒 ':'✨ ')+(i+1)+'. '+l.n+'</button>').join('')+'</div>',
+    all?"You are a makeover queen! Your Laptop Mission is waiting.":"Hi"+(name?" "+name:"")+"! Let's make plain pages pretty. Tap the level with the ✨.");
+  app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>play(+b.dataset.i));
+  if(all)$("mis").onclick=mission}
+// Remembers wrong tries, so the first hint is small and the next one is clearer
+function game(next){let bad=0,over=false;return{
+  oops:h=>{if(!over)react(h[Math.min(bad++,h.length-1)],true)},yes:t=>{bad=0;react(t)},
+  win:()=>{if(over)return;over=true;react("Sparkling! ✨");const c=app.querySelector(".card");c.querySelectorAll("button").forEach(b=>b.disabled=true);setTimeout(()=>{if(c.isConnected)next()},1200)}}}
+function play(i){L[i].warm?warm(i):learn(i)}
+function warm(i){const [q,opts,hints]=L[i].warm;
+  screen('<div class="card"><h2>Remember me? 💭</h2><p><b>'+esc(q)+'</b></p><div id="c"></div><p id="msg" role="status"></p></div>',"Quick question before we start!");
+  const G=game(()=>learn(i));mix(opts).forEach(o=>btn($("c"),o,()=>o===opts[0]?G.win():G.oops(hints)))}
+function learn(i){const l=L[i],[from,alts]=l.swap;
+  screen('<div class="card"><h2>'+l.n+'</h2><div id="talk"></div><p><b>You type this:</b></p><pre id="line"></pre><p><b>You get this:</b></p><iframe id="ex" sandbox="" title="Example page"></iframe><p><b>👆 Try it! Tap one and watch the code and the page change.</b></p><div id="c"></div><p><b>What each part means:</b></p>'+partList(l.parts)+'<button class="go" id="ok">I get it. Let\'s play! 🎮</button></div>',l.say);
+  talker($("talk"),l.say+" "+l.parts.map(p=>p[1]).join(" "));
+  const show=v=>{const [a,...b]=l.code.split(from);$("line").innerHTML=esc(a)+'<mark>'+esc(v)+'</mark>'+esc(b.join(from));$("ex").srcdoc=a+v+b.join(from);
+    $("c").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.textContent===v))};
+  alts.forEach(v=>btn($("c"),v,()=>{show(v);tone([660])}));show(from);
+  $("ok").onclick=()=>{screen('<div class="card"><h2>'+l.n+'</h2><div id="box"></div><p id="msg" role="status"></p></div>',l.how);l.play($("box"),game(()=>task(i)))}}
+// What each helper button types. | is where the typing spot goes
+const TYPE={"{ }":" {\n  |\n}\n","px":"px|","solid":" solid|","dashed":" dashed|","dotted":" dotted|",'class=""':' class="|"',".vip":".vip|"};
+["color","background-color","font-size","text-align","border","padding","border-radius"].forEach(k=>TYPE[k]=k+": |;");
+["h1","p","body","div"].forEach(k=>TYPE[k]=k+"|");
+function insert(ed,k){const a=ed.selectionStart,z=ed.selectionEnd,t=TYPE[k]||(k==="<style>"||k==="<div>"?k+"\n|\n"+k.replace("<","</"):k+"|"+k.replace("<","</"));
+  const at=t.indexOf("|");ed.setRangeText(t.replace("|",""),a,z,"end");ed.selectionStart=ed.selectionEnd=a+at;ed.focus();ed.oninput()}
+const help='<details><summary>🔧 It does not work. What can I check?</summary><ul><li>The file name must end with <b>.html</b>.</li><li>A dot next to the file name in VS Code means it is not saved. Press Ctrl + S.</li><li>Refresh the page in your browser after you save.</li><li>No colours? Check that style is in the head. Then check every { } and : and ;</li><li>Still stuck? Send a picture on WhatsApp and ask. That is okay!</li></ul></details>';
+const vscode=(file,extra)=>'<ol><li>Open the <b>VS Code</b> app on your laptop.</li><li>In VS Code, click <b>File</b>, then <b>Open Folder</b>. Pick your folder called <b>My VS Code Homework</b>. No folder yet? Make one in Documents first.</li><li>Click <b>New File</b> and name it <code>'+file+'</code>.</li>'+extra+'<li>Type the code yourself in VS Code.</li><li>Press <b>Ctrl + S</b> to save.</li><li>To see your page, open the My VS Code Homework folder on your laptop and double-click <code>'+file+'</code>.</li><li>Send 2 pictures on WhatsApp: your code in VS Code, and your page in the browser.</li></ol>'+help;
+function homework(i){if($("hw"))return;const l=L[i];
+  $("nx").insertAdjacentHTML("beforebegin",'<div id="hw" class="line hw"><b>💻 Homework: do this in VS Code</b><br>Not here in the game! Use the VS Code app on your laptop.<br><br><b>What to make:</b> '+esc(l.hw)+'<br><b>File name:</b> <code>'+l.file+'</code>'+vscode(l.file,'<li>Start with html, head, title and body. Put your style tag in the head, under the title.</li>')+'</div>')}
+function task(i){const l=L[i],last=i===L.length-1,misses={};
+  screen('<div class="card"><h2>Practise here ✏️</h2><p>'+esc(l.task)+'</p><div id="talk"></div><p><b>Do it step by step. Each one ticks when it is right:</b></p><ul id="steps">'+l.steps.map(s=>'<li><span>⬜</span> '+esc(s[0])+'</li>').join("")+'</ul><details><summary>💡 Remind me what the code means</summary>'+partList(l.parts)+'</details><div id="keys"></div><textarea id="ed" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Your code"></textarea><button id="sos">🆘 I\'m stuck</button><button id="again">↩️ Start again</button><p id="msg" role="status"></p><p><b>Your page:</b></p><iframe id="pv" sandbox="" title="Preview"></iframe><button class="go" id="chk">✅ Check my work</button><button class="go" id="nx" hidden></button><button class="go" id="bk">Back to levels</button></div>',
+    "Now you type it! Tap where you want to write. The buttons can type for you.");
+  talker($("talk"),l.task+" "+l.steps.map(s=>s[0]).join(" "));
+  const ed=$("ed"),clean=()=>ed.value.replace(/[“”]/g,'"').replace(/[‘’]/g,"'");
+  let ticks=-1;
+  const show=()=>{const p=read(clean()),ok=l.steps.map(s=>!!s[1](p)),n=ok.filter(Boolean).length;
+    $("pv").srcdoc=clean();put("g4_code"+i,ed.value);
+    [...$("steps").children].forEach((li,k)=>{li.firstChild.textContent=ok[k]?"✅":"⬜";li.classList.toggle("ticked",ok[k])});
+    if(ticks>=0&&n>ticks)tone([660,880]);ticks=n};
+  // Puts the typing spot on the first empty line
+  const spot=()=>{const k=ed.value.indexOf("\n\n");ed.selectionStart=ed.selectionEnd=k<0?ed.value.length:k+1};
+  l.keys.forEach(k=>btn($("keys"),k,()=>insert(ed,k)));
+  ed.value=get("g4_code"+i)||l.start;ed.oninput=show;show();spot();
+  const ready=()=>{$("nx").hidden=false;$("nx").textContent=last?"💻 Laptop Mission":"Next level ➜";$("nx").onclick=()=>last?mission():play(i+1);homework(i)};
+  if(i<done)ready();
+  $("bk").onclick=home;
+  let sure=false;$("again").onclick=()=>{if(!sure){sure=true;$("again").textContent="Tap again to clear my code";return}
+    sure=false;$("again").textContent="↩️ Start again";ed.value=l.start;show();spot();$("msg").textContent="Fresh start! You can do it."};
+  // What is wrong now: a typing slip first, then the first step that is not done
+  const wrong=()=>{const p=read(clean()),s=slip(p);if(s)return["slip"+s[0],s];const k=l.steps.findIndex(x=>!x[1](p));return k<0?null:[k,l.steps[k].slice(2)]};
+  const tell=([key,h],calm)=>{const n=misses[key]=(misses[key]||0)+1;
+    calm?($("msg").textContent="🐰 "+h[n>1?1:0],$("face").textContent="🐰"):react("🐰 "+h[n>1?1:0],true);
+    if(n>2)$("msg").insertAdjacentHTML("beforeend",'<br>Here is one that works. Yours can be different:<pre style="text-align:left;font-weight:400">'+esc(l.code)+'</pre>')};
+  $("sos").onclick=()=>{const w=wrong();w?tell(w,true):$("msg").textContent="🐰 It looks right to me! Tap Check my work."};
+  $("chk").onclick=()=>{const w=wrong();if(w){tell(w);$("msg").scrollIntoView({block:"center"});return}
+    done=Math.max(done,i+1);put("g4_done",done);gems();react("");$("msg").innerHTML='<span class="pop">💎</span> You won a gem!';$("say").textContent="Yay, clever girl! Your homework is under your page.";party();ready();$("msg").scrollIntoView({block:"center"})}}
+function mission(){let ticks=(get("g4_mission")||"").padEnd(M.list.length,"0").split("");
+  screen('<div class="card"><h2>💻 Laptop Mission</h2><p>'+M.build+'</p><p>💻 Do this in the <b>VS Code</b> app on your laptop, not in the game.<br>📁 Folder on your laptop: <b>My VS Code Homework</b><br>📄 File: <code>'+M.file+'</code></p><h3>Tick each one when it is on your page</h3>'+
+    M.list.map((t,k)=>'<label class="tick"><input type="checkbox" data-k="'+k+'"'+(ticks[k]==="1"?" checked":"")+'><span>'+esc(t)+'</span></label>').join("")+
+    '<p id="msg" role="status"></p><h3>What to do</h3>'+vscode(M.file,"")+'<button class="go" id="bk">Back to levels</button></div>',
+    "You did it! This last mission is on your laptop. Do one tick at a time. I believe in you!");
+  app.querySelectorAll("[data-k]").forEach(b=>b.onchange=()=>{ticks[b.dataset.k]=b.checked?"1":"0";put("g4_mission",ticks.join(""));
+    if(!ticks.includes("0")){react("All ticked! Now send your 2 pictures. 📸");party()}else{$("msg").textContent="";tone([660])}});
+  $("bk").onclick=home}
+
+/* ---------- sound, confetti, colours ---------- */
+let mute=false,ac;
+function tone(fs){if(mute)return;try{ac=ac||new AudioContext();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+function party(){for(let i=0;i<30;i++){const b=document.createElement("span");b.className="bit";b.textContent=["💖","✨","💄","🎀","💎"][i%5];b.style.left=Math.random()*90+"vw";b.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(b);setTimeout(()=>b.remove(),2800)}}
+document.querySelectorAll(".dot").forEach(d=>d.onclick=()=>{document.documentElement.style.setProperty("--pink",d.style.getPropertyValue("--c"));tone([660,880])});
+$("snd").onclick=()=>{mute=!mute;$("snd").textContent=mute?"🔇":"🔊"};
+home();
+</script>
+</body>
+</html>
